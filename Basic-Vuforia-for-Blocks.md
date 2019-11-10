@@ -13,7 +13,7 @@ Vuforia is a collection of vision-processing software programs from PTC.  Vufori
 ![](https://github.com/WestsideRobotics/FTC-training/blob/master/Vuforia%20Blocks%20tutorial%20images/VF003-field-axes-text.png)
 
 <p align="center">
-<I><font size="2">Image credit: Phil Malone</font></I>
+<font size="2"><I>Image credit: Phil Malone</I></font>
   </p>
 
 For the 2019-2020 SKYSTONE season, the 13 pre-loaded images are:
