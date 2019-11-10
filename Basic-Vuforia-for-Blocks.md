@@ -23,16 +23,16 @@ For the image on the Skystone, which can move on the field, Vuforia reports the 
 
 ## Blocks and Java samples
 
-This tutorial describes the Op Mode provided in the FTC Blocks sample menu:
+This tutorial describes the Op Modes provided in the FTC Blocks sample menu:
 
 ConceptVuforiaNavSkystone.blk<br>
-<u>or</u><br>
+<u>and</u><br>
 ConceptVuforiaNavSkystoneWebcam.blk
 
 Java samples are also available in OnBot Java and Android Studio:
 
 ConceptVuforiaSkyStoneNavigation.java<br>
-<u>or</u><br>
+<u>and</u><br>
 ConceptVuforiaSkyStoneNavigationWebcam.java
 
 The Java samples are much more detailed, revealing the underlying programming to manage the Vuforia software and to transform the picture location to a global field location.  Before working with that code, Java programmers may benefit from reading this Blocks tutorial and testing the Blocks Op Mode on a game field.  The Java sample programs are well documented with clear, detailed comments.
@@ -61,9 +61,9 @@ Besides the Telemetry messages, this section has only two actions, circled above
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF016-initVuforia-circles.png|Initialize Vuforia.]]</p>
 
-When using the RC phone camera, the FTC Vuforia software has 11 available settings to indicate your preferred usage and the camera’s location.  This example uses the phone’s BACK camera, requiring the phone to be rotated -90 degrees about its long Y axis.  For this sample Op Mode, the RC phone is used in Portrait mode.
+When using the **RC phone camera**, the FTC Vuforia software has 11 available settings to indicate your preferred usage and the camera’s location.  This example uses the phone’s BACK camera, requiring the phone to be rotated -90 degrees about its long Y axis.  For this sample Op Mode, the RC phone is used in Portrait mode.
 
-When using a webcam, Vuforia has 12 available settings.  The RC cameraDirection setting is replaced with two others related to the webcam: its configured name, and an optional calibration filename.
+When using a **webcam**, Vuforia has 12 available settings.  The RC cameraDirection setting is replaced with two others related to the webcam: its configured name, and an optional calibration filename.
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF018-initVuforia-webcam-circles.png|Initialize Vuforia with webcam.]]</p>
 
@@ -130,7 +130,7 @@ Recall that this second function was given, or <u>passed</u>, a parameter called
 
 > Programming tip: By passing the name as a parameter, this same function can be reused 13 times, to look for each of the images.  This is more efficient than 13 similar functions, each seeking 1 particular image.
 
-> Programming tip: in Blocks, a Function’s parameters are automatically created as Variables.  This makes its contents available to use inside the functions and elsewhere.
+> **Programming tip:** in Blocks, a Function’s parameters are automatically created as Variables.  This makes its contents available to use inside the functions and elsewhere.
   
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF055-isTargetVisible.png|Is Target Visible.]]</p>
 
