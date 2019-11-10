@@ -72,7 +72,7 @@ When using a webcam, Vuforia has 12 available settings.  The RC cameraDirection 
 
 Other settings include ‘Monitoring’, which creates a live video feed on the RC phone and enables a preview image on the DS phone.  This is useful for initial camera pointing, and to verify Vuforia’s recognition.
 
-‘Feedback’ can display AXES, showing Vuforia’s X, Y, Z axes of the reference frame local to the image.  The 3 colored lines indicate Vuforia has recognized and is analyzing the image.  This local data is transformed by the FTC software to report the robot’s location in a global (field) reference frame.
+‘Feedback’ can display AXES, showing Vuforia’s X, Y, Z axes of the reference frame local to the image.  The 3 colored lines indicate Vuforia has recognized and is analyzing the image.  This local data is transformed by the FTC software to report the robot’s location in a <u>global</u> (field) reference frame.
 
 ‘Translation’ allows you to specify the phone’s location on the robot.  Using these offsets, the FTC software can report the field position of a specific place on the robot itself (not the camera).  Likewise, ‘rotation’ takes into account the phone’s angled/tilted orientation.
 
@@ -106,11 +106,12 @@ Inside the loop, the program checks whether Vuforia has found specific pre-loade
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF035-if-target-visible.png|If Target Visible.]]</p>
 
 
-The first search is for an image called Stone Target, the dark picture applied to a Skystone.  The FTC Vuforia software calls this label TrackableName.  The name is given as a parameter to the function called ‘isTargetVisible’.
+The first search is for an image called Stone Target, the dark picture applied to a Skystone.  The FTC Vuforia software calls this label TrackableName.  The name is given as a <u>parameter</u> to the function called ‘isTargetVisible’.
 
-Programming tip: when building a new Function in Blocks, click the blue gear icon to add one or more ‘input names’ or parameters.
+> [!TIP]
+> Programming tip: when building a new Function in Blocks, click the blue gear icon to add one or more ‘input names’ or parameters.
 
-The Op Mode’s second function ‘isTargetVisible’ will send, or return, to this IF block a Boolean value, namely True or False.  If the reply is True, the DO branch will be performed.  In this case, the DO command is to run the function called ‘processTarget’.
+The Op Mode’s second function ‘isTargetVisible’ will send, or <u>return</u>, to this IF block a <u>Boolean</u> value, namely True or False.  If the reply is True, the DO branch will be performed.  In this case, the DO command is to run the function called ‘processTarget’.
 
 If the reply is False, the camera’s view did not include the Stone Target.  The program moves to the ELSE IF branch, now seeking an image called Blue Front Bridge (picture on the front side of the Blue Alliance Skybridge support).  If the function isTargetVisible returns a True value, the processTarget function will be run.  Otherwise the Op Mode will seek the next image, and so on.
 
@@ -122,7 +123,7 @@ If no matches were found after checking all the desired images, the Op Mode reac
 
 This builds a Telemetry message (line of text for the DS phone) that none of the desired images were found in the current cycle of the Repeat loop.
 
-The last action of the loop is to provide, or update, the DS phone with all Telemetry messages built during this loop cycle.  Those messages might have been created in a Function that was used, or called, during the loop.
+The last action of the loop is to provide, or <u>update</u>, the DS phone with all Telemetry messages built during this loop cycle.  Those messages might have been created in a Function that was used, or <u>called</u>, during the loop.
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF045-telemetry-update.png|Telemetry update.]]</p>
 
@@ -137,21 +138,22 @@ This example Op Mode ends by turning off the Vuforia software.  When your compet
 
 ## Function isTargetVisible
 
-Recall that this second function was given, or passed, a parameter called ‘trackableName’.  This contains the name of the pre-loaded image currently being sought by the main program.
+Recall that this second function was given, or <u>passed</u>, a parameter called ‘trackableName’.  This contains the name of the pre-loaded image currently being sought by the main program.
 
-Programming tip: By passing the name as a parameter, this same function can be reused 13 times, to look for each of the images.  This is more efficient than 13 similar functions, each seeking 1 particular image.
+> [!TIP]
+> Programming tip: By passing the name as a parameter, this same function can be reused 13 times, to look for each of the images.  This is more efficient than 13 similar functions, each seeking 1 particular image.
 
-Programming tip: in Blocks, a Function’s parameters are automatically created as Variables.  This makes its contents available to use inside the functions and elsewhere.
+> [!TIP]
+> Programming tip: in Blocks, a Function’s parameters are automatically created as Variables.  This makes its contents available to use inside the functions and elsewhere.
   
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF055-isTargetVisible.png|Is Target Visible.]]</p>
-
 
 To understand this function’s first command, read it from right to left.
  
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF060-track-method.png|Track method.]]</p>
 
 
-The FTC Vuforia software contains a method called ‘track’.  This is the central task; it looks for a specific image named as an input parameter.  The yellow-circled command calls that method, passing it the same parameter from the main program: trackableName.
+The FTC Vuforia software contains a <u>method</u> called ‘track’.  This is the central task; it looks for a specific image named as an input parameter.  The yellow-circled command calls that method, passing it the same parameter from the main program: trackableName.
 
 The ‘track’ method examines the current camera image, to see if it contains any form of the named pre-stored picture.  The recognized image, if any, might be distant (small), at an angle (distorted), in poor lighting (darker), etc.   In any case, the ‘track’ method returns various pieces of information about its analysis.
  
@@ -159,7 +161,7 @@ All of that returned information is passed to the left side of the command line.
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF065-set-vuforiaResults.png|Set Vuforia results.]]</p>
 
 
-This Blocks Op Mode uses a Variable called vuforiaResults.  This is a special variable holding multiple pieces of information, not just one number, or one text string, or one Boolean value.  The yellow-circled command sets that variable to store the entire group of results passed from the Vuforia ‘track’ method.
+This Blocks Op Mode uses a Variable called vuforiaResults.  This is a special variable holding multiple pieces of information, not just one number, or one text string, or one Boolean value.  The yellow-circled command <u>sets</u> that variable to store the entire group of results passed from the Vuforia ‘track’ method.
 
 This function is interested in only one thing: was there a match?
 
@@ -174,11 +176,12 @@ Finally, the Op Mode can set a simple Boolean variable with similar name, called
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF075-set-isVisible.png|Set isVisible.]]</p>
 
 
-This true/false answer is sent, or returned, to the main program.
+This true/false answer is sent, or <u>returned</u>, to the main program.
+
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF080-return-isVisible.png|Return isVisible.]]</p>
 
-
-Programming tip: when creating a new Function in Blocks, look for the separate menu choice with a return feature, as shown above.
+> [!TIP]
+> Programming tip: when creating a new Function in Blocks, look for the separate menu choice with a return feature, as shown above.
 
 ## Function processTarget
 
@@ -190,11 +193,11 @@ This example Op Mode does not take physical action, such as operating motors or 
 
 Instead this program simply displays Telemetry, showing some contents of the tracking results.  Those results are still stored in the special variable called vuforiaResults, and can be extracted using other Vuforia methods besides ‘IsVisible’.  This example Op Mode calls these 5 basic methods:
 
-Name: returns the name of the recognized target
-X: returns the X coordinate of robot’s estimated location on the field
-Y: returns the Y coordinate of robot’s estimated location on the field
-Z: returns the Z coordinate of robot’s estimated location on the field
-ZAngle: returns the estimated orientation of the robot on the field
+* Name: returns the name of the recognized target
+* X: returns the X coordinate of robot’s estimated location on the field
+* Y: returns the Y coordinate of robot’s estimated location on the field
+* Z: returns the Z coordinate of robot’s estimated location on the field
+* ZAngle: returns the estimated orientation of the robot on the field
 
 The Testing and Navigation sections below will discuss how to use this data.
 
@@ -208,7 +211,7 @@ The converted value, in the requested units, is returned to the calling program 
 
 ## Testing the Op Mode
 
-The FTC software’s global frame of reference is defined from the viewpoint of the Red Alliance station.  The center of the game field is the origin: X=0, Y=0, Z=0.  Positive X extends to the right, and Positive Y extends forward or away.  Thus on the SKYSTONE game field, Positive X extends to the rear, away from the Audience side; while Positive Y extends to the Blue Alliance station.
+The FTC software’s global frame of reference is defined from the viewpoint of the Red Alliance station.  The center of the game field is the <u>origin</u>: X=0, Y=0, Z=0.  Positive X extends to the right, and Positive Y extends forward or away.  Thus on the SKYSTONE game field, Positive X extends to the rear, away from the Audience side; while Positive Y extends to the Blue Alliance station.
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF100-field-axes-text.png|Field axes.]]<br><sub><i>Image credit: Phil Malone</i></sub>
 
@@ -239,13 +242,15 @@ This is the end of reviewing the sample Op Mode.  With the data provided by Vufo
 
 ## Navigation Example
 
-For illustration only, consider an extremely simple SKYSTONE navigation task.  With the robot near the Blue midline (approximately X = 0), front camera directly facing the rear left target image, drive 6 inches towards the image.
+For illustration only, consider an extremely simple SKYSTONE navigation task.  With the robot near the Blue midline (approximately X = 0), front camera directly facing the rear left target image, **drive 6 inches towards the image**.
 
 The sample Op Mode looped until the DS Stop button was pressed.  Now the navigation loop will contain driving, and the loop ends when X reaches 6 inches.
 
-Programming tip: Plan your programs first using plain language, also called pseudocode.  This can be done with Blocks, by creating empty Functions.  The name of each Function describes the action.
+> [!TIP]
+> Programming tip: Plan your programs first using plain language, also called <u>pseudocode</u>.  This can be done with Blocks, by creating empty Functions.  The name of each Function describes the action.
 
-Programming tip: Later, each team member can work on the inner details of a Function.  When ready, Functions can be combined using a laptop’s Copy and Paste functions (e.g. Control-C and Control-V).
+> [!TIP]
+> Programming tip: Later, each team member can work on the inner details of a Function.  When ready, Functions can be combined using a laptop’s Copy and Paste functions (e.g. Control-C and Control-V).
 
 A simple pseudocode solution might look like this: 
 
@@ -266,18 +271,20 @@ Lastly, to use exactly the same Functions from the Sample Op Mode:
 
 This code could directly replace the Repeat loop in the Sample Op Mode.  This version has the added safety feature of looping only while the Op Mode is active.
 
-Programming tip: action loops should also have safety time-outs.  Add another loop condition, while ElapsedTime.Time is less than your time limit.  Otherwise your robot could sit idle, or keep driving and crash.
+> [!TIP]
+> Programming tip: action loops should also have <u>safety time-outs</u>.  Add another loop condition, while ElapsedTime.Time is less than your time limit.  Otherwise your robot could sit idle, or keep driving and crash.
 
-Programming tip: optional to set a Boolean variable indicating that the loop ended from a time-out, then take action accordingly.
+> [!TIP]
+> Programming tip: optional to set a Boolean variable indicating that the loop ended from a time-out, then take action accordingly.
 
 ## Summary
 
-This example showed how to extract and use a single number generated by Vuforia, in this case the current X position.  It could be used in proportional control, where larger deviation, or error, is corrected faster.  X and Y error could control steering, or forward motion combined with sideways motion (crab drive or strafing).  Z-Angle could be used for spins and angled drives.
+This example showed how to extract and use a single number generated by Vuforia, in this case the current X position.  It could be used in proportional control, where larger deviation, or <u>error</u>, is corrected faster.  X and Y error could control steering, or forward motion combined with sideways motion (crab drive or strafing).  Z-Angle could be used for spins and angled drives.
 
 Overall, Vuforia allows autonomous navigation to global field locations and orientations, not relying only on the robot’s frame of reference and on-board sensor data.  It also allows a robot to recognize and approach a moveable image, like a Skystone, with or without TensorFlow Lite.
 
-
-
-Questions, comments and corrections to: westsiderobotics@verizon.net
+<p>
+<p>
+_Questions, comments and corrections to: westsiderobotics@verizon.net_
 
 
