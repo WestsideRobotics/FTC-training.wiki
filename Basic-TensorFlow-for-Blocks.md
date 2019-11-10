@@ -7,7 +7,7 @@ These two tools combine several high-impact technologies: vision processing, mac
 
 ## TensorFlow introduction
 
-[TensorFlow Lite](https://www.tensorflow.org/lite/) is a lightweight version of Google's [TensorFlow](https://www.tensorflow.org/lite/) machine learning technology that is designed to run on mobile devices such as an Android smartphone. This was introduced to FTC in 2018.  For the 2019-2020 FTC game SKYSTONE, <u>trained TensorFlow models</u> were developed to recognize the Stone and Skystone game pieces.
+[TensorFlow Lite](https://www.tensorflow.org/lite/) is a lightweight version of Google's [TensorFlow](https://www.tensorflow.org) <u>machine learning</u> technology that is designed to run on mobile devices such as an Android smartphone. This was introduced to FTC in 2018.  For the 2019-2020 FTC game SKYSTONE, <u>trained TensorFlow models</u> were developed to recognize the Stone and Skystone game pieces.
 
 These TensorFlow models have been integrated into the FTC software and can be used to identify and track these game pieces during a match.  The software can report the object’s location and orientation relative to the robot’s camera.  This allows autonomous navigation, an essential element of modern robotics.
  
