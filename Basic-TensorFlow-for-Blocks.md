@@ -13,7 +13,7 @@ These TensorFlow models have been integrated into the FTC software and can be us
  
 For the Skystone with its printed 2D image, Vuforia also can report its relative position and orientation as described in the separate tutorial.  To repeat: navigating to a Skystone can be done with either Vuforia alone, or with TensorFlow using Vuforia (as described in **this** tutorial).  The choice of using TensorFlow Lite or Vuforia can depend on the best results based on distance, lighting, accuracy, camera placement and other factors.
 
-With or without the Skystone interaction, Vuforia also can be used alone to navigate the overall FTC game field using fixed 2D vision targets throughout the field.  This is described in a separate tutorial called ‘[Basic Vudforia for Blocks](https://github.com/WestsideRobotics/FTC-training/wiki/Basic-Vuforia-for-Blocks)’.
+With or without the Skystone interaction, Vuforia also can be used alone to navigate the overall FTC game field using fixed 2D vision targets throughout the field.  This is described in a separate tutorial called ‘[Basic Vuforia for Blocks](https://github.com/WestsideRobotics/FTC-training/wiki/Basic-Vuforia-for-Blocks)’.
 
 ## Important Note on Phone Compatibility
 
