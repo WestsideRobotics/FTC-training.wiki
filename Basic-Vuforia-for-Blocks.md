@@ -10,7 +10,10 @@ These two tools combine several high-impact technologies: vision processing, mac
 Vuforia is a collection of vision-processing software programs from PTC.  Vuforia has been available to FTC students since 2016.  Each season, the FTC app is pre-loaded with game images that will appear on the field.  For an image in a known location, the software can report the robot’s location on the game field in an absolute or global frame of reference.
 
 ![](https://github.com/WestsideRobotics/FTC-training/blob/master/Vuforia%20Blocks%20tutorial%20images/VF003-field-axes-text.png)
-<CENTER>Image credit: Phil Malone</CENTER>
+
+|                  |
+|------------------|
+|:Image credit: Phil Malone:|
 
 For the 2019-2020 SKYSTONE season, the 13 pre-loaded images are:
 - 8 pictures (8.5 x 11 inches) on the field perimeter, 2 per wall
