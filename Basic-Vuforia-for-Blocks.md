@@ -61,14 +61,11 @@ Besides the Telemetry messages, this section has only two actions, circled above
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF016-initVuforia-circles.png|Initialize Vuforia.]]</p>
 
-
 When using the RC phone camera, the FTC Vuforia software has 11 available settings to indicate your preferred usage and the camera’s location.  This example uses the phone’s BACK camera, requiring the phone to be rotated -90 degrees about its long Y axis.  For this sample Op Mode, the RC phone is used in Portrait mode.
 
 When using a webcam, Vuforia has 12 available settings.  The RC cameraDirection setting is replaced with two others related to the webcam: its configured name, and an optional calibration filename.
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF018-initVuforia-webcam-circles.png|Initialize Vuforia with webcam.]]</p>
-
-
 
 Other settings include ‘Monitoring’, which creates a live video feed on the RC phone and enables a preview image on the DS phone.  This is useful for initial camera pointing, and to verify Vuforia’s recognition.
 
@@ -79,7 +76,6 @@ Other settings include ‘Monitoring’, which creates a live video feed on the 
 Lastly, in the main program’s initialization section, there remains only the command to activate Vuforia.
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF020-activate-Vuforia.png|Activate Vuforia.]]</p>
-
 
 This starts the Vuforia software and opens or enables the Monitoring images if specified.  The REV Control Hub offers a video feed only through its HDMI port, not allowed during competition.
 
@@ -98,17 +94,14 @@ Next the Op Mode enters a Repeat loop that includes all the Vuforia-related comm
  
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF030-repeat-loop.png|Repeat loop.]]</p>
 
-
 In a competition Op Mode, you will add other conditions to end the loop.   Examples might be: loop until Vuforia finds what you seek, loop until a time limit is reached, loop until the robot reaches a location on the field.  After the loop, your main program will continue with other tasks.
 
 Inside the loop, the program checks whether Vuforia has found specific pre-loaded images.  This example Op Mode checks one at a time, in the order listed, re-using a Function called ‘isTargetVisible’.  If a match is found, this program performs an action with another Function called ‘processTarget’.  The first two searches are shown here:
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF035-if-target-visible.png|If Target Visible.]]</p>
 
-
 The first search is for an image called Stone Target, the dark picture applied to a Skystone.  The FTC Vuforia software calls this label TrackableName.  The name is given as a <u>parameter</u> to the function called ‘isTargetVisible’.
 
-> [!TIP]
 > Programming tip: when building a new Function in Blocks, click the blue gear icon to add one or more ‘input names’ or parameters.
 
 The Op Mode’s second function ‘isTargetVisible’ will send, or <u>return</u>, to this IF block a <u>Boolean</u> value, namely True or False.  If the reply is True, the DO branch will be performed.  In this case, the DO command is to run the function called ‘processTarget’.
@@ -116,34 +109,27 @@ The Op Mode’s second function ‘isTargetVisible’ will send, or <u>return</u
 If the reply is False, the camera’s view did not include the Stone Target.  The program moves to the ELSE IF branch, now seeking an image called Blue Front Bridge (picture on the front side of the Blue Alliance Skybridge support).  If the function isTargetVisible returns a True value, the processTarget function will be run.  Otherwise the Op Mode will seek the next image, and so on.
 
 If no matches were found after checking all the desired images, the Op Mode reaches the final ELSE branch.
-
  
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF040-else-no-targets.png|Else no targets.]]</p>
-
 
 This builds a Telemetry message (line of text for the DS phone) that none of the desired images were found in the current cycle of the Repeat loop.
 
 The last action of the loop is to provide, or <u>update</u>, the DS phone with all Telemetry messages built during this loop cycle.  Those messages might have been created in a Function that was used, or <u>called</u>, during the loop.
 
- <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF045-telemetry-update.png|Telemetry update.]]</p>
-
+<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF045-telemetry-update.png|Telemetry update.]]</p>
 
 During this Repeat loop, two Functions were called; their descriptions follow below.
 
 This example Op Mode ends by turning off the Vuforia software.  When your competition Op Mode is finished using Vuforia, deactivation will free up computing resources for the remainder of your program.
  
- <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF050-Vuforia-deactivate.png|Deactivate Vuforia.]]</p>
-
-
+<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF050-Vuforia-deactivate.png|Deactivate Vuforia.]]</p>
 
 ## Function isTargetVisible
 
 Recall that this second function was given, or <u>passed</u>, a parameter called ‘trackableName’.  This contains the name of the pre-loaded image currently being sought by the main program.
 
-> [!TIP]
 > Programming tip: By passing the name as a parameter, this same function can be reused 13 times, to look for each of the images.  This is more efficient than 13 similar functions, each seeking 1 particular image.
 
-> [!TIP]
 > Programming tip: in Blocks, a Function’s parameters are automatically created as Variables.  This makes its contents available to use inside the functions and elsewhere.
   
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF055-isTargetVisible.png|Is Target Visible.]]</p>
@@ -152,7 +138,6 @@ To understand this function’s first command, read it from right to left.
  
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF060-track-method.png|Track method.]]</p>
 
-
 The FTC Vuforia software contains a <u>method</u> called ‘track’.  This is the central task; it looks for a specific image named as an input parameter.  The yellow-circled command calls that method, passing it the same parameter from the main program: trackableName.
 
 The ‘track’ method examines the current camera image, to see if it contains any form of the named pre-stored picture.  The recognized image, if any, might be distant (small), at an angle (distorted), in poor lighting (darker), etc.   In any case, the ‘track’ method returns various pieces of information about its analysis.
@@ -160,27 +145,22 @@ The ‘track’ method examines the current camera image, to see if it contains 
 All of that returned information is passed to the left side of the command line.
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF065-set-vuforiaResults.png|Set Vuforia results.]]</p>
 
-
 This Blocks Op Mode uses a Variable called vuforiaResults.  This is a special variable holding multiple pieces of information, not just one number, or one text string, or one Boolean value.  The yellow-circled command <u>sets</u> that variable to store the entire group of results passed from the Vuforia ‘track’ method.
 
 This function is interested in only one thing: was there a match?
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF070-if-IsVisible.png|If IsVisible.]]</p>
 
-
 The yellow-circled command calls a different Vuforia method called ‘IsVisible’.  This method examines the full set of tracking results, now stored in the variable ‘vuforiaResults’, and determines whether or not the desired/named target was recognized in the camera image.  It returns a Boolean value of True or False.
 
 Finally, the Op Mode can set a simple Boolean variable with similar name, called ‘isVisible’.
-
  
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF075-set-isVisible.png|Set isVisible.]]</p>
-
 
 This true/false answer is sent, or <u>returned</u>, to the main program.
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF080-return-isVisible.png|Return isVisible.]]</p>
 
-> [!TIP]
 > Programming tip: when creating a new Function in Blocks, look for the separate menu choice with a return feature, as shown above.
 
 ## Function processTarget
@@ -218,17 +198,16 @@ The FTC software’s global frame of reference is defined from the viewpoint of 
 Positive Z extends upwards from the foam tile surface.  Rotation about each axis follows the right-hand rule, namely clockwise when looking in the positive direction.  Z-Angle begins at 0 degrees on the positive X axis.
 
 Try this on an FTC SKYSTONE game field.  An RC phone in Portrait mode can be tested loose or mounted on a robot.  From a low place inside the perimeter, point the phone’s camera or webcam at a fixed target image (perimeter or Skybridge).  Initialize the sample Op Mode, and use the RC video feed to confirm Vuforia’s recognition (3 colored local axes on the picture).
+
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF105-RC-video-axes-half.png|RC video axes.]]</p>
 
 A preview is also available on the DS screen, with the REV Expansion Hub and the REV Control Hub.  To see it, choose the main menu’s Camera Stream when the Op Mode has initialized (but not started).  Touch to refresh the image as needed, and select Camera Stream again to close the preview and continue the Op Mode.  This is described further in the tutorial ‘Using an External Webcam with Control Hub’.
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF110-DS-preview-axes-half.png|DS preview axes.]]</p>
 
-
 Close the DS preview (if used), and press the Start button.  The DS phone should show Telemetry with the name of that image, and the estimated location and orientation of the camera.
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF115-DS-Telemetry-screen-circle-half.png|DS Telemetry screen.]]</p>
-
 
 Carefully move the camera around the field, trying to keep a navigation image in the field of view.  Verify whether the X, Y and Z-Angle values respond and seem reasonable.  Swiveling the phone from right to left should increase Z-Angle (Rotation about Z).  Move the camera from one image to another; observe the results.
 
@@ -246,21 +225,17 @@ For illustration only, consider an extremely simple SKYSTONE navigation task.  W
 
 The sample Op Mode looped until the DS Stop button was pressed.  Now the navigation loop will contain driving, and the loop ends when X reaches 6 inches.
 
-> [!TIP]
 > Programming tip: Plan your programs first using plain language, also called <u>pseudocode</u>.  This can be done with Blocks, by creating empty Functions.  The name of each Function describes the action.
 
-> [!TIP]
 > Programming tip: Later, each team member can work on the inner details of a Function.  When ready, Functions can be combined using a laptop’s Copy and Paste functions (e.g. Control-C and Control-V).
 
 A simple pseudocode solution might look like this: 
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF205-pseudocode-01.png|Pseudocode 1.]]</p>
 
-
 To stay very close to the Sample Op Mode described above, the pseudocode might be altered as follows:
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF210-pseudocode-02.png|Pseudocode 2.]]</p>
-
 
 This version has the added safety feature of driving forward only if the target is in view.
 
@@ -268,13 +243,10 @@ Lastly, to use exactly the same Functions from the Sample Op Mode:
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF215-pseudocode-03.png|Pseudocode 3.]]</p>
 
-
 This code could directly replace the Repeat loop in the Sample Op Mode.  This version has the added safety feature of looping only while the Op Mode is active.
 
-> [!TIP]
 > Programming tip: action loops should also have <u>safety time-outs</u>.  Add another loop condition, while ElapsedTime.Time is less than your time limit.  Otherwise your robot could sit idle, or keep driving and crash.
 
-> [!TIP]
 > Programming tip: optional to set a Boolean variable indicating that the loop ended from a time-out, then take action accordingly.
 
 ## Summary
@@ -285,6 +257,6 @@ Overall, Vuforia allows autonomous navigation to global field locations and orie
 
 <p>
 <p>
-_Questions, comments and corrections to: westsiderobotics@verizon.net_
+<i>Questions, comments and corrections to: westsiderobotics@verizon.net</i>
 
 
