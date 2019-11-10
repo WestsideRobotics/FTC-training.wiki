@@ -44,14 +44,10 @@ The Java samples are much more detailed, revealing the underlying programming to
 On a laptop connected via Wifi to the RC phone or REV Control Hub, at the Blocks screen, click Create New Op Mode.  Type a name for your example program, and choose the appropriate Vuforia sample.  If using the RC phone’s camera, choose the first Sample shown below.  If using a webcam, with REV Expansion Hub or REV Control Hub, choose the second Sample.  Then click OK to enter the programming screen.
 
 <p align="center">
-
-![](https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF005-create-new-op-mode.png)
-</p>
+[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF005-create-new-op-mode.png|Sample.]]</p>
 
 <p align="center">
-
-![](https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF006-create-new-op-mode-webcam.png)
-</p>
+[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF006-create-new-op-mode-webcam.png|Webcam sample.]]</p>
 
 This Op Mode may appear long, but has a simple structure.  The first section of Blocks is the main program, followed by four shorter Functions.  A Function is a named collection of Blocks to do a certain task.  This organizes and reduces the size of the main program, making it easier to read and edit.  In Java these functions are called methods.
 
