@@ -12,7 +12,7 @@ Vuforia is a collection of vision-processing software programs from PTC.  Vufori
 <p align="center">
 [[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF003-field-axes-text.png|Field axes.]]</p>
 
-<p align="right"><sub><i>Image credit: Phil Malone</i></sub></p>
+<br align="right"><sub><i>Image credit: Phil Malone</i></sub>
 
 For the 2019-2020 SKYSTONE season, the 13 pre-loaded images are:
 - 8 pictures (8.5 x 11 inches) on the field perimeter, 2 per wall
@@ -49,7 +49,7 @@ On a laptop connected via Wifi to the RC phone or REV Control Hub, at the Blocks
 <p align="center">
 [[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF006-create-new-op-mode-webcam.png|Webcam sample.]]</p>
 
-This Op Mode may appear long, but has a simple structure.  The first section of Blocks is the main program, followed by four shorter Functions.  A Function is a named collection of Blocks to do a certain task.  This organizes and reduces the size of the main program, making it easier to read and edit.  In Java these functions are called methods.
+This Op Mode may appear long, but has a simple structure.  The first section of Blocks is the main program, followed by four shorter Functions.  A Function is a named collection of Blocks to do a certain task.  This organizes and reduces the size of the main program, making it easier to read and edit.  In Java these functions are called <u>methods</u>.
 
 This program shows various Blocks for basic use of Vuforia.  Other related Blocks can be found in the Vuforia folder, under the Utilities menu at the left side.  ‘Optimized for SKYSTONE’ contains many of the game-specific Blocks in this sample.  The other headings have a full suite of Vuforia commands for broader, advanced use.
 
@@ -57,7 +57,9 @@ This program shows various Blocks for basic use of Vuforia.  Other related Block
 
 The first section of an Op Mode is called initialization.  These commands are run one time only, when the INIT button is pressed on the Driver Station (DS) phone.   This section ends with the command waitForStart.
 
- 
+ <p align="center">
+[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF006-create-new-op-mode-webcam.png|Webcam sample.]]</p>
+
 
 Besides the Telemetry messages, this section has only two actions, circled above: initialize Vuforia (specify your settings), and activate Vuforia (turn it on).  The first action’s Block is long enough to justify its own Function called ‘initVuforia’, shown below the main program.
 
