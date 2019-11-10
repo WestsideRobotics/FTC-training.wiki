@@ -19,7 +19,7 @@ For the 2019-2020 SKYSTONE season, the 13 pre-loaded images are:
  
 Most of these pictures remain in a fixed location, allowing a team’s Op Mode to read and process data on the robot’s global field location and orientation.  This allows autonomous navigation, an essential element of modern robotics.
  
-For the image on the Skystone, which can move on the field, Vuforia reports the robot’s location and orientation relative to the Skystone.  This can allow approach and retrieval.  This can also be done with TensorFlow Lite, described in a separate tutorial.
+For the image on the Skystone, which can move on the field, Vuforia reports the robot’s location and orientation relative to the Skystone.  This can allow approach and retrieval.  This can also be done with TensorFlow Lite, described in a separate tutorial called [Basic TensorFlow for Blocks](https://github.com/WestsideRobotics/FTC-training/wiki/Basic-TensorFlow-for-Blocks).
 
 ## Blocks and Java samples
 
