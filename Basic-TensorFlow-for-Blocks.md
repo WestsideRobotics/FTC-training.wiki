@@ -53,11 +53,11 @@ The first Block initiates Vuforia, which will provide the camera's image data to
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0052-Vuforia-init-monitor-false.png|Vuforia initialize without monitoring.]]<p>
 
-When using the RC phone camera, the FTC Vuforia software has 11 available settings to indicate your preferred usage and the camera’s location.  Set Camera Monitoring to <i>false</i>; the Vuforia display is not needed since TensorFlow offers its own monitoring display.  If you definitely want to also monitor Vuforia, try setting this to <i>true</i>; some RC phones have trouble displaying both videos together.
+When using the **RC phone camera**, the FTC Vuforia software has 11 available settings to indicate your preferred usage and the camera’s location.  Set Camera Monitoring to <i>false</i>; the Vuforia display is not needed since TensorFlow offers its own monitoring display.  If you definitely want to also monitor Vuforia, try setting this to <i>true</i>; some RC phones have trouble displaying both videos together.
 
 This example uses the phone’s BACK camera, requiring the phone to be rotated -90 degrees about its long Y axis.  For this sample Op Mode, the RC phone is used in Landscape mode.
 
-When using a webcam, Vuforia has 12 available settings.  The RC cameraDirection setting is replaced with two others related to the webcam: its configured name, and an optional calibration filename.
+When using a **webcam**, Vuforia has 12 available settings.  The RC cameraDirection setting is replaced with two others related to the webcam: its configured name, and an optional calibration filename.
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0062-Vuforia-webcam-init-monitor-false.png|Vuforia webcam init without monitoring.]]<p>
 
