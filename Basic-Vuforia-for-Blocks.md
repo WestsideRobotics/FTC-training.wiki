@@ -39,7 +39,7 @@ The Java samples are much more detailed, revealing the underlying programming to
 
 ## Setting up for Vuforia
 
-On a laptop connected via Wifi to the RC phone or REV Control Hub, at the Blocks screen, click Create New Op Mode.  Type a name for your example program, and choose the appropriate Vuforia sample.  If using the RC phone’s camera, choose the first Sample shown below.  If using a webcam, with REV Expansion Hub or REV Control Hub, choose the second Sample.  Then click OK to enter the programming screen.
+On a laptop connected via Wifi to the RC phone or REV Control Hub, at the Blocks screen, click Create New Op Mode.  Type a name for your example program, and choose the appropriate Vuforia sample.  If using the **RC phone’s camera**, choose the first Sample shown below.  If using a **webcam**, with REV Expansion Hub or REV Control Hub, choose the second Sample.  Then click OK to enter the programming screen.
 
 <p align="center">
 [[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF005-create-new-op-mode.png|Sample.]]</p>
