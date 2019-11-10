@@ -151,7 +151,7 @@ This function is interested in only one thing: was there a match?
 
  <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF070-if-IsVisible.png|If IsVisible.]]</p>
 
-The yellow-circled command calls a different Vuforia method called ‘IsVisible’.  This method examines the full set of tracking results, now stored in the variable ‘vuforiaResults’, and determines whether or not the desired/named target was recognized in the camera image.  It returns a Boolean value of True or False.
+The yellow-circled command calls a different Vuforia method called ‘IsVisible’.  This method examines the full set of tracking results, now stored in the variable ‘vuforiaResults’, and determines whether a target was recognized in the camera image.  It returns a Boolean value of True or False.
 
 Finally, the Op Mode can set a simple Boolean variable with similar name, called ‘isVisible’.
  
@@ -201,7 +201,7 @@ Try this on an FTC SKYSTONE game field.  An RC phone in Portrait mode can be tes
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF105-RC-video-axes-half.png|RC video axes.]]</p>
 
-A preview is also available on the DS screen, with the REV Expansion Hub and the REV Control Hub.  To see it, choose the main menu’s Camera Stream when the Op Mode has initialized (but not started).  Touch to refresh the image as needed, and select Camera Stream again to close the preview and continue the Op Mode.  This is described further in the tutorial ‘Using an External Webcam with Control Hub’.
+A preview is also available on the DS screen, with the REV Expansion Hub and the REV Control Hub.  To see it, choose the main menu’s Camera Stream when the Op Mode has initialized (but not started).  Touch to refresh the image as needed, and select Camera Stream again to close the preview and continue the Op Mode.  This is described further in the tutorial ‘[Using an External Webcam with Control Hub](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Using-an-External-Webcam-with-Control-Hub)’.
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF110-DS-preview-axes-half.png|DS preview axes.]]</p>
 
