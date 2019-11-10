@@ -215,7 +215,7 @@ The FTC software’s global frame of reference is defined from the viewpoint of 
 Positive Z extends upwards from the foam tile surface.  Rotation about each axis follows the right-hand rule, namely clockwise when looking in the positive direction.  Z-Angle begins at 0 degrees on the positive X axis.
 
 Try this on an FTC SKYSTONE game field.  An RC phone in Portrait mode can be tested loose or mounted on a robot.  From a low place inside the perimeter, point the phone’s camera or webcam at a fixed target image (perimeter or Skybridge).  Initialize the sample Op Mode, and use the RC video feed to confirm Vuforia’s recognition (3 colored local axes on the picture).
-<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF105-RC-video-axes.png|RC video axes.]]</p>
+<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF105-RC-video-axes.png]]</p>
 
 A preview is also available on the DS screen, with the REV Expansion Hub and the REV Control Hub.  To see it, choose the main menu’s Camera Stream when the Op Mode has initialized (but not started).  Touch to refresh the image as needed, and select Camera Stream again to close the preview and continue the Op Mode.  This is described further in the tutorial ‘Using an External Webcam with Control Hub’.
 
