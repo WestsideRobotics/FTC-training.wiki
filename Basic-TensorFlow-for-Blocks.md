@@ -33,7 +33,7 @@ On a laptop connected via Wifi to the Robot Controller (RC) phone or REV Control
 
  Your new Op Mode will appear on the Blocks programming screen, including the Blocks needed for TensorFlow Object Detection (TFOD).
 
-<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0030-sample-open.png|Sample open.]]<p>
+<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0030-sample-open-half.png|Sample open.]]<p>
 
 This Op Mode has a simple structure.  The first section of Blocks is the main program, followed by one Function.  A Function is a named collection of Blocks to do a certain task.  This organizes and reduces the size of the main program, making it easier to read and edit.  In Java these functions are called <u>methods</u>.
 
@@ -83,9 +83,9 @@ The Camera Monitoring parameter opens a camera preview window on the RC phone, o
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0100-RC-TFOD-preview.png|TFOD preview.]]<p>
 
-A static preview is also available on the DS screen, with the REV Expansion Hub and the REV Control Hub.  To see it, choose the main menu’s Camera Stream when the Op Mode has initialized (but not started).  Touch to refresh the image as needed, and select Camera Stream again to close the preview and continue the Op Mode.  This is described further in the tutorial ‘Using an External Webcam with Control Hub’.
+A static preview is also available on the DS screen, with the REV Expansion Hub and the REV Control Hub.  To see it, choose the main menu’s Camera Stream when the Op Mode has initialized (but not started).  Touch to refresh the image as needed, and select Camera Stream again to close the preview and continue the Op Mode.  This is described further in the tutorial '[Using an External Webcam with Control Hub](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Using-an-External-Webcam-with-Control-Hub)'.
 
-<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0110-DS-TFOD-preview.png|DS TFOD preview.]]<p>
+<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0110-DS-TFOD-preview-half.png|DS TFOD preview.]]<p>
 
 In the TensorFlow camera monitor window, the confidence level for a detected target appears near the bounding box of the identified object (when Object Tracker is enabled). For example, a value of 0.95 indicates a 95% confidence that the object has been identified correctly.
 
@@ -177,7 +177,7 @@ The last step of the FOR loop is to <u>increment</u> the counter 'index'.
 
 Now the current cycle of the FOR loop is complete.  If there is another recognition to process, the program returns to the top of the FOR loop.  If not, the program continues after the FOR loop.
 
-##o Completing the Repeat loop
+## Completing the Repeat loop
 
 But the program is still looping inside the green Repeat loop.  After collecting all the recognitions in this Repeat loop cycle, the last action of the Repeat loop is to provide, or <u>update</u>, the DS phone with all Telemetry messages built during this loop cycle.  Such messages might have been created in the main program or in a Function that was used, or <u>called</u>, during the loop.
 
@@ -219,7 +219,7 @@ The last message gives the pixel coordinates of the right edge (X value) and bot
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0330-recognition-right-bottom.png|recognition right bottom.]]<p>
 
-The Function does not send the built messages to the DS phone using the Telemetry.update command.  If it did, each detected item in the FOR loop would erase the previous message.  Instead the 'update' command appears after the FOR loop to display all recognitions, each with its 'index' counter.
+The Function does **not** send the built messages to the DS phone using the Telemetry.update command.  If it did, each detected item in the FOR loop would erase the previous message.  Instead the 'update' command appears after the FOR loop to display all recognitions, each with its 'index' counter.
 
 ## Running the Op Mode
 
@@ -323,9 +323,9 @@ And don't forget to turn off TFOD when not being used.
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0590-pseudo-deactivate.png|Pseudocode deactivate.]]<p>
 
-For safety, all Repeat loops need a second condition, "while opModeIsActive".  This allows safe recovery from problems or <u>exceptions</u>.
+For safety, all Repeat loops need a second condition, "while opModeIsActive".  This allows safe recovery from problems or <u>exceptions</u>.  Also add Telemetry inside the FOR loop, similar to the sample Op Mode.
 
-Also add Telemetry inside the FOR loop, similar to the sample Op Mode.  Putting all this together, here is a possible pseudocode solution.
+Putting all this together, here is a possible pseudocode solution.
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/TFOD%20Blocks%20tutorial%20images/0600-pseudo-complete.png|Pseudocode complete.]]<p>
 
