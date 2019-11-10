@@ -257,6 +257,6 @@ Overall, Vuforia allows autonomous navigation to global field locations and orie
 
 <p>.</p>
 <p>.</p>
-<p><i>Questions, comments and corrections to:</i> <westsiderobotics@verizon.net></p>
+<i>Questions, comments and corrections to:</i> <westsiderobotics@verizon.net>
 
 
