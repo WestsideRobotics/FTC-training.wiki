@@ -219,12 +219,12 @@ Try this on an FTC SKYSTONE game field.  An RC phone in Portrait mode can be tes
 
 A preview is also available on the DS screen, with the REV Expansion Hub and the REV Control Hub.  To see it, choose the main menu’s Camera Stream when the Op Mode has initialized (but not started).  Touch to refresh the image as needed, and select Camera Stream again to close the preview and continue the Op Mode.  This is described further in the tutorial ‘Using an External Webcam with Control Hub’.
 
-<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF110-DS-preview-axes.png|DS preview axes.]]</p>
+<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF110-DS-preview-axes-half.png|DS preview axes.]]</p>
 
 
 Close the DS preview (if used), and press the Start button.  The DS phone should show Telemetry with the name of that image, and the estimated location and orientation of the camera.
 
-<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF115-DS-Telemetry-screen-circle.png|DS Telemetry screen.]]</p>
+<p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF115-DS-Telemetry-screen-circle-half.png|DS Telemetry screen.]]</p>
 
 
 Carefully move the camera around the field, trying to keep a navigation image in the field of view.  Verify whether the X, Y and Z-Angle values respond and seem reasonable.  Swiveling the phone from right to left should increase Z-Angle (Rotation about Z).  Move the camera from one image to another; observe the results.
