@@ -197,6 +197,8 @@ The FTC software’s global frame of reference is defined from the viewpoint of 
 
 Positive Z extends upwards from the foam tile surface.  Rotation about each axis follows the right-hand rule, namely clockwise when looking in the positive direction.  Z-Angle begins at 0 degrees on the positive X axis.
 
+Note: for the **webcam** Vuforia sample Op Mode (FTC version 5.3), Z-Angle begins at 0 degrees on the negative Y axis.
+
 Try this on an FTC SKYSTONE game field.  An RC phone in Portrait mode can be tested loose or mounted on a robot.  From a low place inside the perimeter, point the phone’s camera or webcam at a fixed target image (perimeter or Skybridge).  Initialize the sample Op Mode, and use the RC video feed to confirm Vuforia’s recognition (3 colored local axes on the picture).
 
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF105-RC-video-axes-half.png|RC video axes.]]</p>
@@ -210,6 +212,8 @@ Close the DS preview (if used), and press the Start button.  The DS phone should
 <p align="center">[[https://github.com/WestsideRobotics/FTC-training/blob/master/doc/media/Vuforia%20Blocks%20tutorial%20images/VF115-DS-Telemetry-screen-circle-half.png|DS Telemetry screen.]]</p>
 
 Carefully move the camera around the field, trying to keep a navigation image in the field of view.  Verify whether the X, Y and Z-Angle values respond and seem reasonable.  Swiveling the phone from right to left should increase Z-Angle (Rotation about Z).  Move the camera from one image to another; observe the results.
+
+Assume the center of the robot is at the indicated X and Y locations on the FTC field.  The basic Vuforia Blocks sample Op Mode assumes the **RC phone camera** is placed about 2 inches in front of the robot's center.  The webcam Vuforia Blocks sample Op Mode assumes the **webcam** is placed about 6 inches behind the robot's center.  These can be adjusted using the 'LocationOnRobot translation' settings of the Vuforia initialization Block as noted above.
 
 ## Testing and Using Vuforia
 
