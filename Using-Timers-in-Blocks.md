@@ -1,5 +1,5 @@
 
-This tutorial explains the basic use of Timers, for programming in Blocks.  If you're in hurry (no time), skip to the <examples below>.  Java programmers may benefit from learning here how FTC timers work.
+This tutorial explains the basic use of Timers, for programming in Blocks.  If you're in hurry (no time), skip to the < examples below >.  Java programmers may benefit from learning here how FTC timers work.
 
 ### Why not Sleep?
 
@@ -7,7 +7,7 @@ Many new Blocks programmers use the Sleep command (MyOpMode.sleep) as their only
 
 <image>
 
-This is a very basic and common use of timed action in a linear Op Mode used for Autonomous.  It tells the robot to accept no new instructions for the specified duration.
+This is a very basic and common use of timed action in a linear Op Mode used for Autonomous.  It tells the robot to process no new instructions for the specified duration.
 
 But what if other activities need to happen, while that motor runs?  In Autonomous, for example, you might need to collect sensor data while the robot moves forward for 3 seconds.  In TeleOp, you might need to continue driving with gamepads while a CR servo rotates for 2 seconds.  The Sleep command will not allow this; "no new instructions".
 
@@ -66,13 +66,20 @@ Here are three common uses of timers:
 1. Loop until a time limit is reached.  Think of this as an alarm clock.
 2. Measure the length of time (until an action stops or occurs).  Think of this as a stopwatch.
 3. Safety timeout.  Think of this as a buzzer on Jeopardy!
-
+4. Monitor the time remaining in Autonomous or TeleOp/Endgame.  Can be used as a countdown timer.
 
 ### Loop for Time
+
+This is the most common usage.  In the shortest version, create and start the timer immediately before use.
+
+In the more formal version, create the timer in the Initialize section of your OpMode (before waitForStart).  Then reset the timer before each use.
+
+
+
 pseudocode
 sample Blocks code
 
-### Measure Length of Time
+### Measure Duration of Action
 
 pseudocode
 sample Blocks code
@@ -80,6 +87,12 @@ sample Blocks code
 ### Safety Timeout
 
 This is the same as Loop For Time, except the timer is not the primary basis for looping, it's the last resort.  Reaching the time limit means the loop did not achieve its primary goal, time to give up and move on.  This could be to prevent: motor/servo overheating, mechanism breaking, field damage, or simply wasted time.  All action loops should have a safety timeout.
+pseudocode
+sample Blocks code
+
+## Match Timer
+
+Monitor the time since the start of Autonomous or TeleOp, give warnings or take action accordingly.
 
 
 pseudocode
@@ -88,13 +101,15 @@ sample Blocks code
 What might cause a timeout?  Sensors failed, unexpected field condition, low battery, robot meets robot, etc.  If the Op Mode remains stuck in a Repeat Loop, the timeout allows the Op Mode to continue.  Inside the loop, you may want to set a Variable indicating the cause of exiting the loop.  This information can be used immediately after the Loop, to carry out the best next action.  The next action might be to back up, try again, move on with other scoring attempts, re-establish the robot's location, or simply take no action until the end of the Autonomous or Endgame.
 
 
-
-
-
-
 ### Timer Options
 
-Here are the other Blocks from the ElapsedTime menu.
+You can create and use multiple timers, resetting and reading them at various points in your Op Mode.  They have no effect on each other.  It's best to give them meaningful names, like LifterLoopTimer or TimeSinceStart or GrabberSafetyTimer.
+
+Use Telemetry to monitor the time inside loops, and give a final time report after the loop.  This can help you cut valuable seconds from Autonomous runs.
+
+[ image ]
+
+For more options, here are the other Blocks from the ElapsedTime menu.
 
 <elapsed time object> ← new ElapsedTime startTime call System.nanoTime
 <br>Description: Create a new elapsed time object with seconds resolution and initialize it to the current system time or a value that you plug in in its place.
