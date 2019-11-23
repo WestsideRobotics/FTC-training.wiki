@@ -19,7 +19,10 @@ In FTC Blocks, timer commands are found in menu at the left side, under Utilitie
 
 In general you will create your own timer, then use pre-made commands or methods to access the contents of that timer.   This is not as simple as 'look at the clock' or 'look at the stopwatch' in real life.  There are more steps, based on the structure and protections of Object-Oriented Programming (OOP).  Java is an OOP language, and Blocks is built on Java.
 
-The first step is to create a new timer object.  In Java, an Object is an instance of a Class.  FTC Blocks provides a class called ElapsedTime.  A class contains variables and methods (commands).  Your new timer is an instance or example of that class, inheriting its characteristics.  Here we call the new timer object "myTimer".  You could think of it as "My New Stopwatch", although you won't be stopping it.
+
+### Create a Timer
+
+The first step is to create a new timer object.  In Java, an Object is an instance or example of a Class.  FTC Blocks provides a class called ElapsedTime.  A class contains variables and methods (commands).  Your new timer is an instance of that class, inheriting its characteristics.  Here we call the new timer object "myTimer".  You could think of it as "My New Stopwatch", although you won't be stopping it.
 
 Set myTimer to new Time.ElapsedTime
 
@@ -27,6 +30,7 @@ This is not the usual Blocks "set" command.  Instead of assigning a number to a 
 
 As soon as a new timer is created, it begins running from a starting time of zero.  However you will probably not rely on that zero start value, because you will use the timer later in your Op Mode, when the time value has changed.
 
+### Initialize a Timer
 
 Now suppose your Op Mode is ready to use myTimer, probably sometime after 'waitForStart'.  You don't know how much time has passed, so you might want to set the contents of myTimer to a definite starting value.  Your choices are: zero, or the current system time (time since the Op Mode was initialized).  The simplest choice is zero.
 
@@ -36,7 +40,9 @@ call ElapsedTime.reset timer <elapsedTimeVariable>
 
 This Block uses a method called "reset", from the class called ElapsedTime.  It resets your new clock myTimer to zero.  Your new clock will start running immediately and keep running.  All you can do is read its changing time value.
 
-It is very important to understand that "myTimer" is simply the name of the 'stopwatch', not the time value itself.  It has the color purple and appears in Variables, but reading "myTimer" as a number will not give you the time.
+### What Time is It?
+
+It is important to understand that "myTimer" is simply the name of the 'stopwatch', not the time value itself.  It has the color purple and appears in Variables, but reading "myTimer" as a number will not give you the time.
 
 Instead you must use a built-in method or command, to get or retrieve the contents of myTimer.  Here is the simplest way.
 
@@ -46,64 +52,56 @@ Instead you must use a built-in method or command, to get or retrieve the conten
 
 We can read this from right to left.  This Block uses a method or command named "Time"; you can consider its real name to be "Get A Timer's Current Time Value".  Here the method gets the value from myTimer, and passes, or returns, it to the left.  On the left could be a variable to hold that number, or it could be another Block that accepts number input.
 
+The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
+
 
 Here the variable "currentTime" holds the number of seconds or milliseconds that myTimer has been running, since it was last reset to zero.  Finally you have the number you want, but remember that this number is fixed, not changing.  It was the time value at the exact moment you checked myTimer.
 
-Here the Telemetry Block builds a message showing the 
+Here the Telemetry Block builds a message showing "currentTime".  Although its value may be updating constantly in a Repeat loop, currentTime is not actually the running clock.
+
+### Timer Examples
+
+Here are two common uses of timers:
+
+1. Loop until a time limit is reached.  Think of this as an alarm clock.
+2. Measure the length of time (until an action stops or occurs).  Think of this as a stopwatch.
+
+### Loop for Time
+pseudocode
+sample Blocks code
+
+### Measure Length of Time
+
+pseudocode
+sample Blocks code
 
 
-
-
-
-
- 
-
-
-
-
-
-
-
-.
-
-
-
-
-
-
-
-
-
-<elapsed time object> ← new ElapsedTime
-<br>Description: Create a new elapsed time object.
+### Timer Options
 
 <elapsed time object> ← new ElapsedTime startTime call System.nanoTime
 <br>Description: Create a new elapsed time object with seconds resolution and initialize it to the current system time or a value that you plug in in its place.
 
 <elapsed time object> ← new ElapsedTime resolution
 <br>Resolution [SECONDS or MILLISECONDS]
-<br>Description: Create a new elapsed time object with the current system time with a resolution of SECONDS or MILLISECONDS.
+This version of the standard Block allows you to specify the units of time used by the new timer.  The default is seconds.
 
 <numeric value> ← ElapsedTime.StartTime timer <elapsedTime variable>
-<br>Description: Return the start time of the specified elapsed time object using the current resolution of the elapsed time object.
+This method provides, or returns, the original starting time value of this timer.
 
-<numeric value> ← ElapsedTime.Time timer <elapsedTime variable>
-<br>Description: Return the elapsed time since the last reset of the specified elapsed time object in the resolution of the elapsed time object.
+The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
 
 <numeric value> ← ElapsedTime.seconds timer <elapsedTime variable>
-<br>Description: Return the elapsed time in seconds since the last reset of the elapsed time object.
+This returns the current time value in Seconds, even if the timer uses Milliseconds.
 
 <numeric value> ← ElapsedTime.Milliseconds timer <elapsedTime variable>
-<br>Description: Return the elapsed time in milliseconds since the last rest of the elapsed time object.
+This returns the current time value in milliseconds, even if the timer uses Seconds.
 
 <numeric value> ← ElapsedTime.Resolution timer <elapsedTime variable>
-<br>Description: Return the current resolution of the elapsed time object – either SECONDS or MILLISECONDS.
-
-call ElapsedTime.reset timer <elapsedTimeVariable>
-<br>Description: Reset the specified elapsed time object.
+This returns a value indicating whether the timer is set to Seconds or Milliseconds.
 
 call ElapsedTime.log timer <elapsedTimeVariable> label <text value>
-<br>Description: Log a message indicating how long the elapsed time object has been running using the indicated <text value>,
+This writes a message to the system log file, for later analysis.  The message shows the timer's value, with a custom text label for easier identification in the (very detailed) log file.
 
 <text value> ← call ElapsedTime.toText timer <elapsedTimeVariable>
-<br>Description: Return a text string giving the elapsed time of the elapsed time object.
+Returns a text string, converted from the timer's numeric value.  This allows combining the value with other text.
+
