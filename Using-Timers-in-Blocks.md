@@ -1,5 +1,5 @@
 
-This tutorial explains the basic use of Timers, for programming in Blocks.
+This tutorial explains the basic use of Timers, for programming in Blocks.  If you're in hurry (no time), skip to the <examples below>.
 
 ### Why not Sleep?
 
@@ -17,16 +17,18 @@ In FTC Blocks, timer commands are found in menu at the left side, under Utilitie
 
 <image>
 
-In general you will create a timer, then use pre-made commands or methods to access the contents of that timer.   This is not as simple as 'look at the clock' or 'look at the stopwatch' in real life.  There are more steps, based on the structure and protections of Object-Oriented Programming (OOP).  Java is an OOP language, and Blocks is built on Java.
+In general you will create your own timer, then use pre-made commands or methods to access the contents of that timer.   This is not as simple as 'look at the clock' or 'look at the stopwatch' in real life.  There are more steps, based on the structure and protections of Object-Oriented Programming (OOP).  Java is an OOP language, and Blocks is built on Java.
 
-The first step is to create a new timer object.  In Java, an Object is an instance of a Class.  FTC Blocks provides a Class called ElapsedTime.  This class contains variables and methods (commands).  Your new timer is an instance or example of that class, and it will be able to use the same variables and methods of the class.  You can call it "myTimer".
+The first step is to create a new timer object.  In Java, an Object is an instance of a Class.  FTC Blocks provides a class called ElapsedTime.  A class contains variables and methods (commands).  Your new timer is an instance or example of that class, inheriting its characteristics.  Here we call the new timer object "myTimer".  You could think of it as "My New Stopwatch", although you won't be stopping it.
 
 Set myTimer to new Time.ElapsedTime
 
-As soon as you create a new timer, it begins running, from a starting time of zero.  However you will not rely on that zero start value, because you will probably use the timer later in your Op Mode, when the time value has changed.
+This is not the usual Blocks "set" command.  Instead of assigning a number to a variable, this Block creates, or instantiates, a new object called myTimer.  myTimer is an instance of the class ElapsedTime, which we see here is actually a subclass of a more general class called Time.
+
+As soon as a new timer is created, it begins running from a starting time of zero.  However you will probably not rely on that zero start value, because you will use the timer later in your Op Mode, when the time value has changed.
 
 
-When your Op Mode needs to use myTimer, it's optional to set the contents of myTimer to a starting value.  Your choices are zero, or the current system time (time since the Op Mode was initialized).  The simplest choice is zero.
+Now suppose your Op Mode is ready to use myTimer, probably sometime after 'waitForStart'.  You don't know how much time has passed, so you might want to set the contents of myTimer to a definite starting value.  Your choices are: zero, or the current system time (time since the Op Mode was initialized).  The simplest choice is zero.
 
 <img>
 call ElapsedTime.reset timer <elapsedTimeVariable>
@@ -34,9 +36,9 @@ call ElapsedTime.reset timer <elapsedTimeVariable>
 
 This Block uses a method called "reset", from the class called ElapsedTime.  It resets your new clock myTimer to zero.  Your new clock will start running immediately and keep running.  All you can do is read its changing time value.
 
-It is very important to understand that "myTimer" is simply the name of the stopwatch, not the time value itself.  Reading "myTimer" as a number will not give you the time.
+It is very important to understand that "myTimer" is simply the name of the 'stopwatch', not the time value itself.  It has the color purple and appears in Variables, but reading "myTimer" as a number will not give you the time.
 
-Instead, you must use a built-in method or command, to get or retrieve the contents of myTimer.  Here is the simplest way.
+Instead you must use a built-in method or command, to get or retrieve the contents of myTimer.  Here is the simplest way.
 
 <img>
 <numeric value> ← ElapsedTime.Time timer <elapsedTime variable>
