@@ -1,5 +1,5 @@
 
-This tutorial explains the basic use of Timers, for programming in Blocks.  If you're in hurry (no time), skip to the <examples below>.
+This tutorial explains the basic use of Timers, for programming in Blocks.  If you're in hurry (no time), skip to the <examples below>.  Java programmers may benefit from learning here how FTC timers work.
 
 ### Why not Sleep?
 
@@ -7,7 +7,7 @@ Many new Blocks programmers use the Sleep command (MyOpMode.sleep) as their only
 
 <image>
 
-This is a very basic and common use of time, in a linear Op Mode used for Autonomous.  It tells the robot to accept no new instructions for the specified time.
+This is a very basic and common use of timed action in a linear Op Mode used for Autonomous.  It tells the robot to accept no new instructions for the specified duration.
 
 But what if other activities need to happen, while that motor runs?  In Autonomous, for example, you might need to collect sensor data while the robot moves forward for 3 seconds.  In TeleOp, you might need to continue driving with gamepads while a CR servo rotates for 2 seconds.  The Sleep command will not allow this; "no new instructions".
 
@@ -61,10 +61,12 @@ Here the Telemetry Block builds a message showing "currentTime".  Although its v
 
 ### Timer Examples
 
-Here are two common uses of timers:
+Here are three common uses of timers:
 
 1. Loop until a time limit is reached.  Think of this as an alarm clock.
 2. Measure the length of time (until an action stops or occurs).  Think of this as a stopwatch.
+3. Safety timeout.  Think of this as a buzzer on Jeopardy!
+
 
 ### Loop for Time
 pseudocode
@@ -75,33 +77,47 @@ sample Blocks code
 pseudocode
 sample Blocks code
 
+### Safety Timeout
+
+This is the same as Loop For Time, except the timer is not the primary basis for looping, it's the last resort.  Reaching the time limit means the loop did not achieve its primary goal, time to give up and move on.  This could be to prevent: motor/servo overheating, mechanism breaking, field damage, or simply wasted time.  All action loops should have a safety timeout.
+
+
+pseudocode
+sample Blocks code
+
+What might cause a timeout?  Sensors failed, unexpected field condition, low battery, robot meets robot, etc.  If the Op Mode remains stuck in a Repeat Loop, the timeout allows the Op Mode to continue.  Inside the loop, you may want to set a Variable indicating the cause of exiting the loop.  This information can be used immediately after the Loop, to carry out the best next action.  The next action might be to back up, try again, move on with other scoring attempts, re-establish the robot's location, or simply take no action until the end of the Autonomous or Endgame.
+
+
+
+
+
 
 ### Timer Options
+
+Here are the other Blocks from the ElapsedTime menu.
 
 <elapsed time object> ← new ElapsedTime startTime call System.nanoTime
 <br>Description: Create a new elapsed time object with seconds resolution and initialize it to the current system time or a value that you plug in in its place.
 
 <elapsed time object> ← new ElapsedTime resolution
 <br>Resolution [SECONDS or MILLISECONDS]
-This version of the standard Block allows you to specify the units of time used by the new timer.  The default is seconds.
+This version of the standard 'create new timer' Block allows you to specify the units of time used by the new timer.  The default is seconds.
 
 <numeric value> ← ElapsedTime.StartTime timer <elapsedTime variable>
-This method provides, or returns, the original starting time value of this timer.
-
-The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
+<br>This method provides, or returns, the original starting time value of this timer.  This is not a constantly running time value, it's the saved value of the timer's last start (or restart) time.  The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
 
 <numeric value> ← ElapsedTime.seconds timer <elapsedTime variable>
-This returns the current time value in Seconds, even if the timer uses Milliseconds.
+<br>This returns the current time value in Seconds, even if the timer uses Milliseconds.
 
 <numeric value> ← ElapsedTime.Milliseconds timer <elapsedTime variable>
-This returns the current time value in milliseconds, even if the timer uses Seconds.
+<br>This returns the current time value in milliseconds, even if the timer uses Seconds.
 
 <numeric value> ← ElapsedTime.Resolution timer <elapsedTime variable>
-This returns a value indicating whether the timer is set to Seconds or Milliseconds.
+<br>This returns a value indicating whether the timer is set to Seconds or Milliseconds.
 
 call ElapsedTime.log timer <elapsedTimeVariable> label <text value>
-This writes a message to the system log file, for later analysis.  The message shows the timer's value, with a custom text label for easier identification in the (very detailed) log file.
+<br>This writes a message to the system log file, for later analysis.  The message shows the timer's value, with a custom text label for easier identification in the (very detailed) log file.
 
 <text value> ← call ElapsedTime.toText timer <elapsedTimeVariable>
-Returns a text string, converted from the timer's numeric value.  This allows combining the value with other text.
+<br>Returns a text string, converted from the timer's numeric value.  This allows combining the value with other text.
 
