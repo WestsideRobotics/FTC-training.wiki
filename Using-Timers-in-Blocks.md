@@ -133,14 +133,33 @@ In this example, the timer was **not** instantiated in the Initialize section as
 
 You might prefer to instantiate a timer just where needed.  It makes sense in this example, since a Match Timer will not be used more than once.  You get a Reset for free, saving one line of code.
 
+<i>Programming Tip: Boolean (true/false) Variables can be read directly by IF blocks, as shown in the above example.  The following two Blocks are equivalent.
+
+image example-4-tip-true
+
+Likewise, these two Blocks are equivalent.
+
+image example-4-tip-false
+
+Carefully select the names of your Boolean variables, so your Op Modes are simple and easy to read.</i>
+
+<i>Programming Tip: Similarly, the Logic Compare Block returns a Boolean value.  In the above example, the first IF-DO Blocks could be replaced with:
+
+image example-4-tip-assign
+
+Caution: this replacement is not exactly the same.  It can also assign False, where the original IF-DO did not handle the False scenario.  Programmers must consider these differences.</i>
+ 
 ### Device Timer in TeleOp
 
-A TeleOp Op Mode typically runs all commands in a single overall Repeat Loop.  How can you run a device for time, within that loop?  Example: when button pressed, run a CR servo for 2 seconds.
+For TeleOp, an Op Mode typically runs all commands in a single overall Repeat Loop.  How can you run a device for time, within that loop?  Example: when button B pressed, run a CR servo for 2 seconds.
 
-image device-timer
+image example-5-device
 
-This example also shows how to capture only the first moment of the button being pressed.  The continued pressing of the button is ignored.  To allow another 2-second activation, the ButtonBwasPressed flag could be reset to False when the time limit is reached.
+The timer here is instantiated with time units or <u>resolution</u> of Milliseconds, rather than the default Seconds.  This affects only the programming and display aspects for convenience; the actual timer accuracy is in Nanoseconds.
 
+This example also shows how to capture only the first moment of the button being pressed.  The continued pressing of the button is ignored, when the Boolean (true/false) variable CRservoIsRunning is set to True.  After 2 seconds of running, this Boolean "flag" is reset to False, which stops checking the timer and allows a fresh press of button B if desired.
+
+<i>Programming tip: The pressing of a gamepad button lasts for some time, much longer than a full cycle of a Repeat Loop.  Programmers should beware of unintended effects of continued pressing.  Without the flag in the above example, the CR servo could run much longer than 2 seconds.</i>
 
 ### Timer Options
 
