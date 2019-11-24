@@ -60,29 +60,31 @@ Here the variable "currentTime" holds the number of seconds (or milliseconds) th
 
 ### Telemetry
 
-Here is a basic way to display the current value in your timer.
+New programmers often try to display time values directly from myTimer.  Again, this doesn't work; myTimer is just the <u>name</u> of your timer object.
+
+image telemetry-wrong
+
+Here is a basic, correct way to display the current value in your timer.
  
 image telemetry-basic
 
-Again, you cannot try to directly show myTimer -- that's just the <u>name</u> of your timer object.
+You may find that a constantly changing time value causes programming or calculation problems.  You could store the time value once, then use it various places.
 
-image telemetry-wrong-marked
+image telemetry-saved
 
-You may find that a constantly changing time value causes programming problems.  You could store the time value once, then use it various places.
-
-image telemetry-correct
-
-Here the Telemetry Block builds a message showing the variable currentTime, containing a value retrieved from your timer.  Although its value may be updating constantly in a Repeat loop, currentTime is not actually the running clock.  Keep in mind that the variable holds a fixed saved value.
+Here the Telemetry Block builds a message showing the variable currentTime, containing a value retrieved from your timer.  Although its value may be updating constantly in a Repeat loop, currentTime is not actually the running clock.  Keep in mind that the variable holds a **fixed, saved value**.
 
 ### Timer Examples
 
-Here are five common uses of timers:
+Here are five common uses of timers in FTC:
 
 1. Loop until a time limit is reached.  Think of this as an alarm clock.
 2. Measure the length of time (until an action stops or occurs).  Think of this as a stopwatch.
 3. Safety timeout.  Think of this as a buzzer on Jeopardy!
 4. Match timer or countdown timer.
 5. Device timer in TeleOp.
+
+More advanced options are mentioned at the end of this tutorial.
 
 ### 1. Loop for Time
 
@@ -111,7 +113,7 @@ The example mentions "Optional loop here".  If the robot action is simple, a Rep
 
 image example-2-duration-loop
 
-This works best in an Autonomous Op Mode, where robot actions happen in a sequence.  To monitor a single timer through several actions, make a Telemetry loop for each action.
+Caution: a monitoring loop prevents an Op Mode from performing other actions.  It works best in an Autonomous Op Mode with simple robot actions happening in a sequence.  To monitor a single timer through several actions, make a Telemetry loop for each action.
 
 
 ### 3. Safety Timeout
@@ -194,13 +196,21 @@ https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Control-Hub#Dow
 <text value> ← call ElapsedTime.toText timer <elapsedTimeVariable>
 <br>Returns a text string, converted from the timer's numeric value.  This allows combining the value with other text.
 
+image example-to-text
+
+Above the ElapsedTime menu is the Time menu, containing only one Block.
+
+image system-nano-time
+
+This returns the system-level time in its native units of Nanoseconds.  A millisecond is 1/1000 of a second, and a nanosecond is 1/1000 of a millisecond.
+
 ### Timer Options and Potential
 
 You can create and use **multiple timers**, resetting and reading them at various points in your Op Mode.  They can overlap, and have no effect on each other.  It's best to give them meaningful names, like LifterLoopTimer or TimeSinceStart or GrabberSafetyTimer.
 
-Use **Telemetry** to monitor the time inside loops, and give a final time report after the loop.  This is a tool to help you cut valuable seconds from Autonomous runs.
+As shown in examples above, use **Telemetry** to monitor the time between actions or inside loops, and give a final time report.  When developing new Autonomous Op Modes, this tool can help you optimize performance and identify wasted time.
 
-When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the logging option below.
+When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the <u>logging</u> option above.
 
 image options-telemetry
 
