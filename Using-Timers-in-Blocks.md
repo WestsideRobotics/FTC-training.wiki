@@ -81,7 +81,7 @@ Here are four common uses of timers:
 1. Loop until a time limit is reached.  Think of this as an alarm clock.
 2. Measure the length of time (until an action stops or occurs).  Think of this as a stopwatch.
 3. Safety timeout.  Think of this as a buzzer on Jeopardy!
-4. Monitor the time remaining in Autonomous or TeleOp/Endgame.  Can be used as a countdown timer.
+4. Match timer or countdown timer.
 
 ### 1. Loop for Time
 
@@ -124,7 +124,7 @@ What might cause a timeout?  Sensors failed, unexpected field condition, low bat
 
 ### 4. Match Timer
 
-Monitor the time since the start of Autonomous or TeleOp, give warnings or take action accordingly.  Also can 'lock out' or prevent certain actions until a specific time in the match; can help prevent driver error. Example from Rover Ruckus: don't begin the "hang" before Endgame.  Or, from SKYSTONE: don't release the spring-powered Loading Zone extender before Endgame.
+Monitor the time since the start of Autonomous or TeleOp, give warnings or take action accordingly.  Also can 'lock out' or prevent certain actions until a specific time in the match, to reduce driver error. Example from Rover Ruckus: don't begin the "hang" before Endgame.  Or, from SKYSTONE: don't release the spring-powered Loading Zone extender before Endgame.
 
 image example-4-match
 
