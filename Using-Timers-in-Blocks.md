@@ -19,28 +19,28 @@ In FTC Blocks, timer commands are found in menu at the left side, under Utilitie
 
 <image>
 
-In general you will create your own timer, then use pre-made commands or methods to access the contents of that timer.   This is not as simple as 'look at the clock' or 'look at the stopwatch' in real life.  There are more steps, based on the structure and protections of Object-Oriented Programming (OOP).  Java is an OOP language, and Blocks is built on Java.
+In general you will create your own timer, then use pre-made commands or <u>methods</u> to access the contents of that timer.   This is not as simple as 'look at the clock' or 'look at the stopwatch' in real life.  There are more steps, based on the structure and protections of Object-Oriented Programming (OOP).  Java is an OOP language, and Blocks is based on Java.
 
 
 ### Create a Timer
 
-The first step is to create a new timer <u>object</u>.  In Java, an Object is an instance or example of a Class.  FTC Blocks provides a class called ElapsedTime.  A class contains variables and methods (commands).  Your new timer is an instance of that class, inheriting its characteristics.  Here we call the new timer object "myTimer".  You could think of it as "My New Stopwatch", although you won't be stopping it.
+The first step is to create a new timer <u>object</u>.  In Java, an Object is an <u>instance</u> or example of a Class.  FTC Blocks provides a class called ElapsedTime.  A class contains variables and methods (commands).  Your new timer is an instance of that class, inheriting its characteristics.  Here we call the new timer object "myTimer".  You could think of it as "My New Stopwatch", although Timers don't actually stop.
 
 Set myTimer to new Time.ElapsedTime
 
-This is not the usual Blocks "set" command.  Instead of assigning a number to a variable, this Block creates, or instantiates, a new object called myTimer.  myTimer is an instance of the class ElapsedTime, which we see here is actually a subclass of a more general class called Time.
+This is not the usual Blocks "set" command.  Instead of assigning a number to a variable, this Block creates, or <u>instantiates</u>, a new object called myTimer.  myTimer is an instance of the class ElapsedTime, which we see here is actually a subclass of a more general class called Time.
 
 As soon as a new timer is created, it begins running from a starting time of zero.  However you will probably not rely on that zero start value, because you will use the timer later in your Op Mode, when the time value has changed.
 
 ### Initialize a Timer
 
-Now suppose your Op Mode is ready to use myTimer, probably sometime after 'waitForStart'.  You don't know how much time has passed, so you might want to set the contents of myTimer to a definite starting value.  Your choices are: zero, or the current system time (time since the Op Mode was initialized).  The simplest choice is zero.
+At some point your Op Mode is ready to use myTimer, probably somewhere after 'waitForStart'.  As a programmer you don't know in advance how much time has passed, so you should set the contents of myTimer to a definite starting value.  Your choices are: zero, or the current system time (time since the Op Mode was initialized).  The simplest choice is zero.
 
 <img>
 call ElapsedTime.reset timer <elapsedTimeVariable>
 <br>Description: Reset the specified elapsed time object.
 
-This Block uses a method called "reset", from the class called ElapsedTime.  It resets your clock myTimer to zero.  Your clock will start counting from zero immediately and keep running.  Timers don't actually stop; all you can do is read their changing time value at a single instant.
+This Block uses a method called **"reset"**, from the class called ElapsedTime.  It resets your clock myTimer to zero.  Your clock will start counting from zero immediately and keep running.  **Timers don't stop**; all you can do is read their changing time value at a single instant.
 
 ### What Time is It?
 
@@ -52,16 +52,27 @@ Instead you must use a built-in <u>method</u> or command, to <u>get</u> or retri
 <numeric value> ← ElapsedTime.Time timer <elapsedTime variable>
 <br>Description: Return the elapsed time since the last reset of the specified elapsed time object in the resolution of the elapsed time object.
 
-We can read this from right to left.  This Block uses a method or command named "Time"; you can consider its real name to be "Get A Timer's Current Time Value".  Here the method gets the value from myTimer, and passes, or returns, it to the left.  On the left could be a variable to hold that number, or it could be another Block that accepts number input.
+We can read this from right to left.  This Block uses a method or command named "Time"; you can consider its real name to be "Get A Timer's Current Time Value".  Here the method gets the value from myTimer, and passes, or <u>returns</u>, it to the left.  On the left could be a variable to hold that number, or it could be another Block that accepts number input.
 
 The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
 
-Here the variable "currentTime" holds the number of seconds (or milliseconds) that myTimer has been running, since it was last reset to zero.  Finally you have the number you want, but remember that this number is fixed, not changing.  It was the time value at the exact moment you checked myTimer.
+Here the variable "currentTime" holds the number of seconds (or milliseconds) that myTimer has been running, since it was last reset to zero.  Finally you have the number you want, but remember that this number is **fixed**, not changing.  It was the time value at the exact moment you checked myTimer.
 
-image
+### Telemetry
 
+Here is a basic way to display the current value in your timer.
+ 
+image telemetry-basic
 
-Here the Telemetry Block builds a message showing "currentTime".  Although its value may be updating constantly in a Repeat loop, currentTime is not actually the running clock.
+Again, you cannot try to directly show myTimer -- that's just the <u>name</u> of your timer object.
+
+image telemetry-wrong-marked
+
+You may find that a constantly changing time value causes programming problems.  You could store the time value once, then use it various places.
+
+image telemetry-correct
+
+Here the Telemetry Block builds a message showing the variable currentTime, containing a value retrieved from your timer.  Although its value may be updating constantly in a Repeat loop, currentTime is not actually the running clock.  Keep in mind that the variable holds a fixed saved value.
 
 ### Timer Examples
 
@@ -76,11 +87,16 @@ Here are four common uses of timers:
 
 This is the most common usage.  In the shortest version, create and start the timer immediately before use.
 
-sample Blocks code
+image example-1-looping-smallest
 
-In the more formal, recommended version, create the timer in the Initialize section of your OpMode (before waitForStart).  Then reset the timer before each use.
+In the more formal, recommended version, create the timer in the Initialize section of your Op Mode (before waitForStart).  Then reset the timer before each use.
+
+image example-1-looping-smaller
+
+You may want to observe the timer doing its job, using Telemetry.
 
 image example-1-looping
+
 
 ### 2. Measure Duration of Action
 
@@ -99,16 +115,16 @@ This works best in an Autonomous Op Mode, where robot actions happen in a sequen
 
 ### 3. Safety Timeout
 
-This is the same as Loop For Time, except the timer is not the primary basis for looping, it's the last resort.  Reaching the time limit means the loop did not achieve its primary goal, time to give up and move on.  This could be to prevent: motor/servo overheating, mechanism breaking, field damage, or simply wasted time.  All action loops should have a safety timeout.
+This is the same as 'Loop for Time', except the timer is not the primary basis for looping, it's the last resort.  Reaching the time limit means the loop did not achieve its primary goal; time to give up and move on.  This could be to prevent: motor/servo overheating, mechanism breaking, field damage, or simply wasted time.  All action loops should have a safety timeout.
 
 image example-3-safety-timeout
 
-What might cause a timeout?  Sensors failed, unexpected field condition, low battery, robot meets robot, etc.  If the Op Mode remains stuck in a Repeat Loop, the timeout allows the Op Mode to continue.  Inside the loop, you may want to set a Variable indicating the cause of exiting the loop.  This information can be used immediately after the Loop, to carry out the best next action.  The next action might be to back up, try again, move on with other scoring attempts, re-establish the robot's location, or simply take no action until the end of the Autonomous or Endgame.
+What might cause a timeout?  Sensors failed, unexpected field condition, low battery, robot meets robot, etc.  If the Op Mode remains stuck in a Repeat Loop, the timeout can allow the Op Mode to continue.  Inside the loop, you may want to set a Variable indicating the cause of exiting the loop.  This information can be used immediately after the Loop, to carry out the best next action.  The next action might be to back up, try again, move on with other scoring attempts, re-establish the robot's location, or simply take no action until the end of Autonomous or Endgame.
 
 
 ### 4. Match Timer
 
-Monitor the time since the start of Autonomous or TeleOp, give warnings or take action accordingly.  Also can 'lock out' or prevent certain actions until a specific time in the match; good for preventing accidents. Example from Rover Ruckus: don't begin the "hang" before Endgame.  Or, from SKYSTONE: don't release the spring-powered Loading Zone extender before Endgame.
+Monitor the time since the start of Autonomous or TeleOp, give warnings or take action accordingly.  Also can 'lock out' or prevent certain actions until a specific time in the match; can help prevent driver error. Example from Rover Ruckus: don't begin the "hang" before Endgame.  Or, from SKYSTONE: don't release the spring-powered Loading Zone extender before Endgame.
 
 image example-4-match
 
