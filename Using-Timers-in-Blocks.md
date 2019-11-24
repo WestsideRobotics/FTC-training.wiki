@@ -40,11 +40,11 @@ Now suppose your Op Mode is ready to use myTimer, probably sometime after 'waitF
 call ElapsedTime.reset timer <elapsedTimeVariable>
 <br>Description: Reset the specified elapsed time object.
 
-This Block uses a method called "reset", from the class called ElapsedTime.  It resets your new clock myTimer to zero.  Your new clock will start running immediately and keep running.  All you can do is read its changing time value.
+This Block uses a method called "reset", from the class called ElapsedTime.  It resets your clock myTimer to zero.  Your clock will start counting from zero immediately and keep running.  Timers don't actually stop; all you can do is read their changing time value at a single instant.
 
 ### What Time is It?
 
-It is important to understand that "myTimer" is simply the **name** of the 'stopwatch', **not the time value itself**.  It has the color purple and appears in Variables, but reading "myTimer" as a number will not give you the time.
+It is important to understand that "myTimer" is simply the **<u>name</u>** of the clock or stopwatch, **not the time value itself**.  It has the color purple and appears in Variables, but reading "myTimer" as a number will not give you the time.
 
 Instead you must use a built-in method or command, to get or retrieve the contents of myTimer.  Here is the simplest way.
 
