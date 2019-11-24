@@ -136,7 +136,7 @@ For more options, here are the other Blocks from the ElapsedTime menu.
 This version of the standard 'create new timer' Block allows you to specify the units of time used by the new timer.  The default is seconds.
 
 <numeric value> ← ElapsedTime.StartTime timer <elapsedTime variable>
-<br>This method provides, or returns, the original starting time value of this timer.  This is **not** a constantly running time value, it's the saved value of the timer's last start (or restart) time.  In other words, it gives the "time **of** the start", not the "time **since** the start". The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
+<br>This method provides, or returns, the original starting time value of this timer.  This is **not** a constantly running time value, it's the saved value of the timer's last start (or restart) time.  In other words, it gives the time <u>of</u> the start, not the time <u>since</u> the start. The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
 
 <numeric value> ← ElapsedTime.seconds timer <elapsedTime variable>
 <br>This returns the current time value in Seconds, even if the timer uses Milliseconds.
