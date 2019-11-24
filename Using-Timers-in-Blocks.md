@@ -113,7 +113,7 @@ sample Blocks code
 
 In this example, the timer was **not** instantiated in the Initialize section as recommended.  Doing so allows re-use of the same timer, through simple Resets at each place needed in the Op Mode.
 
-But it does work to instantiate a timer just where needed.  Especially in this example, since a Match Timer will not be used more than once.  You get a Reset for free, saving one line of code.
+You might prefer to instantiate a timer just where needed.  It makes sense in this example, since a Match Timer will not be used more than once.  You get a Reset for free, saving one line of code.
 
 
 ### Timer Options
@@ -136,7 +136,7 @@ For more options, here are the other Blocks from the ElapsedTime menu.
 This version of the standard 'create new timer' Block allows you to specify the units of time used by the new timer.  The default is seconds.
 
 <numeric value> ← ElapsedTime.StartTime timer <elapsedTime variable>
-<br>This method provides, or returns, the original starting time value of this timer.  This is not a constantly running time value, it's the saved value of the timer's last start (or restart) time.  The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
+<br>This method provides, or returns, the original starting time value of this timer.  This is **not** a constantly running time value, it's the saved value of the timer's last start (or restart) time.  In other words, it gives the "time **of** the start", not the "time **since** the start". The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
 
 <numeric value> ← ElapsedTime.seconds timer <elapsedTime variable>
 <br>This returns the current time value in Seconds, even if the timer uses Milliseconds.
@@ -148,7 +148,11 @@ This version of the standard 'create new timer' Block allows you to specify the 
 <br>This returns a value indicating whether the timer is set to Seconds or Milliseconds.
 
 call ElapsedTime.log timer <elapsedTimeVariable> label <text value>
-<br>This writes a message to the system log file, for later analysis.  The message shows the timer's value, with a custom text label for easier identification in the (very detailed) log file.
+<br>This writes a message to the system log file, for later analysis.  The message shows the timer's value, with a custom text label for easier identification in the (very detailed) log file.  Downloading system logs is described here for Robot Controller (RC) phones:
+https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Smartphone-Robot-Controller#Downloading-the-Log-File
+
+And here for REV Control Hubs:
+https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Control-Hub#Downloading-the-Log-File
 
 <text value> ← call ElapsedTime.toText timer <elapsedTimeVariable>
 <br>Returns a text string, converted from the timer's numeric value.  This allows combining the value with other text.
