@@ -44,9 +44,9 @@ This Block uses a method called "reset", from the class called ElapsedTime.  It 
 
 ### What Time is It?
 
-It is important to understand that "myTimer" is simply the **<u>name</u>** of the clock or stopwatch, **not the time value itself**.  It has the color purple and appears in Variables, but reading "myTimer" as a number will not give you the time.
+It is important to understand that "myTimer" is simply the **<u>name</u>** of the clock or stopwatch, **<u>not the time value itself</u>**.  The Block is purple like other Variables, but reading "myTimer" as a number will not give you the time.
 
-Instead you must use a built-in method or command, to get or retrieve the contents of myTimer.  Here is the simplest way.
+Instead you must use a built-in <u>method</u> or command, to <u>get</u> or retrieve the contents of myTimer.  Here is the simplest way.
 
 <img>
 <numeric value> ← ElapsedTime.Time timer <elapsedTime variable>
@@ -56,8 +56,10 @@ We can read this from right to left.  This Block uses a method or command named 
 
 The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
 
-
 Here the variable "currentTime" holds the number of seconds (or milliseconds) that myTimer has been running, since it was last reset to zero.  Finally you have the number you want, but remember that this number is fixed, not changing.  It was the time value at the exact moment you checked myTimer.
+
+image
+
 
 Here the Telemetry Block builds a message showing "currentTime".  Although its value may be updating constantly in a Repeat loop, currentTime is not actually the running clock.
 
@@ -76,40 +78,39 @@ This is the most common usage.  In the shortest version, create and start the ti
 
 sample Blocks code
 
-In the more formal version, create the timer in the Initialize section of your OpMode (before waitForStart).  Then reset the timer before each use.
+In the more formal, recommended version, create the timer in the Initialize section of your OpMode (before waitForStart).  Then reset the timer before each use.
 
-sample Blocks code
+image example-1-looping
 
 ### 2. Measure Duration of Action
 
 Create the 'stopwatch' timer in initialize, then reset (re-start) that timer when a robot action begins. When the robot action is finished, store the timer value in a Variable.
 
-sample Blocks code  example-2-duration
+image example-2-duration
 
 Here the stored (final) timer value is displayed immediately as Telemetry.  When testing, a long Sleep command will keep your Telemetry on the DS screen, before the Op Mode ends.
 
 The example mentions "Optional loop here".  If the robot action is simple, a Repeat Loop allows you to monitor the stopwatch as the action continues.
 
-example-2-duration-loop
+image example-2-duration-loop
 
 This works best in an Autonomous Op Mode, where robot actions happen in a sequence.  To monitor a single timer through several actions, make a Telemetry loop for each action.
 
 
-### Safety Timeout
+### 3. Safety Timeout
 
 This is the same as Loop For Time, except the timer is not the primary basis for looping, it's the last resort.  Reaching the time limit means the loop did not achieve its primary goal, time to give up and move on.  This could be to prevent: motor/servo overheating, mechanism breaking, field damage, or simply wasted time.  All action loops should have a safety timeout.
 
-sample Blocks code
-
+image example-3-safety-timeout
 
 What might cause a timeout?  Sensors failed, unexpected field condition, low battery, robot meets robot, etc.  If the Op Mode remains stuck in a Repeat Loop, the timeout allows the Op Mode to continue.  Inside the loop, you may want to set a Variable indicating the cause of exiting the loop.  This information can be used immediately after the Loop, to carry out the best next action.  The next action might be to back up, try again, move on with other scoring attempts, re-establish the robot's location, or simply take no action until the end of the Autonomous or Endgame.
 
 
-## Match Timer
+## 4. Match Timer
 
 Monitor the time since the start of Autonomous or TeleOp, give warnings or take action accordingly.  Also can 'lock out' or prevent certain actions until a specific time in the match; good for preventing accidents. Example from Rover Ruckus: don't begin the "hang" before Endgame.  Or, from SKYSTONE: don't release the spring-powered Loading Zone extender before Endgame.
 
-sample Blocks code
+image example-4-match
 
 In this example, the timer was **not** instantiated in the Initialize section as recommended.  Doing so allows re-use of the same timer, through simple Resets at each place needed in the Op Mode.
 
@@ -118,13 +119,13 @@ You might prefer to instantiate a timer just where needed.  It makes sense in th
 
 ### Timer Options
 
-You can create and use multiple timers, resetting and reading them at various points in your Op Mode.  They can overlap, and have no effect on each other.  It's best to give them meaningful names, like LifterLoopTimer or TimeSinceStart or GrabberSafetyTimer.
+You can create and use **multiple timers**, resetting and reading them at various points in your Op Mode.  They can overlap, and have no effect on each other.  It's best to give them meaningful names, like LifterLoopTimer or TimeSinceStart or GrabberSafetyTimer.
 
-Use Telemetry to monitor the time inside loops, and give a final time report after the loop.  This is a tool to help you cut valuable seconds from Autonomous runs.
+Use **Telemetry** to monitor the time inside loops, and give a final time report after the loop.  This is a tool to help you cut valuable seconds from Autonomous runs.
 
-When testing your Op Mode, make sure the Telemetry message stays on the screen long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the logging option below.
+When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the logging option below.
 
-[ image ]
+image options-telemetry
 
 For more options, here are the other Blocks from the ElapsedTime menu.
 
