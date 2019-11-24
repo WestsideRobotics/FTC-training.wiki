@@ -149,7 +149,7 @@ image example-4-tip-assign
 
 Caution: this replacement is not exactly the same.  It can also assign False, where the original IF-DO did not handle the False scenario.  Programmers must consider these differences.</i>
  
-### Device Timer in TeleOp
+### 5. Device Timer in TeleOp
 
 For TeleOp, an Op Mode typically runs all commands in a single overall Repeat Loop.  How can you run a device for time, within that loop?  Example: when button B pressed, run a CR servo for 2 seconds.
 
@@ -161,15 +161,7 @@ This example also shows how to capture only the first moment of the button being
 
 <i>Programming tip: The pressing of a gamepad button lasts for some time, much longer than a full cycle of a Repeat Loop.  Programmers should beware of unintended effects of continued pressing.  Without the flag in the above example, the CR servo could run much longer than 2 seconds.</i>
 
-### Timer Options
-
-You can create and use **multiple timers**, resetting and reading them at various points in your Op Mode.  They can overlap, and have no effect on each other.  It's best to give them meaningful names, like LifterLoopTimer or TimeSinceStart or GrabberSafetyTimer.
-
-Use **Telemetry** to monitor the time inside loops, and give a final time report after the loop.  This is a tool to help you cut valuable seconds from Autonomous runs.
-
-When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the logging option below.
-
-image options-telemetry
+### Other Timer Blocks
 
 For more options, here are the other Blocks from the ElapsedTime menu.
 
@@ -202,3 +194,23 @@ https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Control-Hub#Dow
 <text value> ← call ElapsedTime.toText timer <elapsedTimeVariable>
 <br>Returns a text string, converted from the timer's numeric value.  This allows combining the value with other text.
 
+### Timer Options and Potential
+
+You can create and use **multiple timers**, resetting and reading them at various points in your Op Mode.  They can overlap, and have no effect on each other.  It's best to give them meaningful names, like LifterLoopTimer or TimeSinceStart or GrabberSafetyTimer.
+
+Use **Telemetry** to monitor the time inside loops, and give a final time report after the loop.  This is a tool to help you cut valuable seconds from Autonomous runs.
+
+When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the logging option below.
+
+image options-telemetry
+
+Timers offer many advanced possibilities, including:
+
+* stall detection
+* using gamepad buttons as analog inputs
+* complex task automation in Auto and TeleOp
+* custom PI and PID control algorithms
+
+.
+
+<i>Questions, comments and corrections to: westsiderobotics@verizon.net</i>
