@@ -76,12 +76,13 @@ Here the Telemetry Block builds a message showing the variable currentTime, cont
 
 ### Timer Examples
 
-Here are four common uses of timers:
+Here are five common uses of timers:
 
 1. Loop until a time limit is reached.  Think of this as an alarm clock.
 2. Measure the length of time (until an action stops or occurs).  Think of this as a stopwatch.
 3. Safety timeout.  Think of this as a buzzer on Jeopardy!
 4. Match timer or countdown timer.
+5. Device timer in TeleOp.
 
 ### 1. Loop for Time
 
@@ -131,6 +132,14 @@ image example-4-match
 In this example, the timer was **not** instantiated in the Initialize section as recommended.  Doing so allows re-use of the same timer, through simple Resets at each place needed in the Op Mode.
 
 You might prefer to instantiate a timer just where needed.  It makes sense in this example, since a Match Timer will not be used more than once.  You get a Reset for free, saving one line of code.
+
+### Device Timer in TeleOp
+
+A TeleOp Op Mode typically runs all commands in a single overall Repeat Loop.  How can you run a device for time, within that loop?  Example: when button pressed, run a CR servo for 2 seconds.
+
+image device-timer
+
+This example also shows how to capture only the first moment of the button being pressed.  The continued pressing of the button is ignored.  To allow another 2-second activation, the ButtonBwasPressed flag could be reset to False when the time limit is reached.
 
 
 ### Timer Options
