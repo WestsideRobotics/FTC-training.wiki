@@ -26,25 +26,30 @@ In general you will create your own timer, then use pre-made commands or <u>meth
 
 The first step is to create a new timer <u>object</u>.  In Java, an Object is an <u>instance</u> or example of a Class.  FTC Blocks provides a class called ElapsedTime.  A class contains variables and methods (commands).  Your new timer is an instance of that class, inheriting its characteristics.  Here we call the new timer object "myTimer".  You could think of it as "My New Stopwatch", although Timers don't actually stop.
 
-Set myTimer to new Time.ElapsedTime
+Set myTimer to new ElapsedTime
 
-This is not the usual Blocks "set" command.  Instead of assigning a number to a variable, this Block creates, or <u>instantiates</u>, a new object called myTimer.  myTimer is an instance of the class ElapsedTime, which we see here is actually a subclass of a more general class called Time.
+This is not the usual Blocks "Set" command.  Instead of assigning a number to a variable, this Block creates or <u>instantiates</u> a new object called myTimer.  The Java keyword <u>new</u> causes myTimer to be created as an instance of the class ElapsedTime.
+
+The default unit of time will be Seconds, for a timer created with the simple Block shown above.  An option for Milliseconds is discussed below.
 
 As soon as a new timer is created, even in the Initialize section, it begins running from a starting time of zero.  However you will probably **not** rely on that zero start value, because you will use the timer later in your Op Mode, when the time value has changed.  Pressing the DS phone's Start button at the beginning of Autonomous or TeleOp does <u>not</u> restart your timer.
 
 ### Initialize a Timer
 
-At some point your Op Mode is ready to use myTimer, probably somewhere after 'waitForStart'.  As a programmer you don't know in advance how much time has passed, so you should set the contents of myTimer to a definite starting value.  Your choices are: zero, or the current system time (time since the Op Mode was initialized).  The simplest choice is zero.
+At some point your Op Mode is ready to use myTimer, probably somewhere after 'waitForStart'.  As a programmer you don't know in advance how much time has passed, so you should set the time value of myTimer to a definite starting point.  Your choices are: zero, or the current system clock time.  The simplest choice is zero.  
 
 <img>
 call ElapsedTime.reset timer <elapsedTimeVariable>
 <br>Description: Reset the specified elapsed time object.
 
-This Block uses a method called **"reset"**, from the class called ElapsedTime.  It resets your clock myTimer to zero.  Your clock will start counting from zero immediately and keep running.  **Timers don't stop**; all you can do is read their changing time value at a single instant.
+This Block uses a method called **"reset"**, from the class called ElapsedTime.  It resets your stopwatch myTimer to zero; it will start counting from zero immediately and keep running.  **Timers don't stop**; all you can do is read their changing time value at a single instant.
+
+Note: this tutorial will reserve the term <i>clock</i> to mean only the high-level system clock that runs on the RC phone or Control Hub, independent of the FTC apps and Op Mode.  It cannot be reset by the Op Mode.
+
 
 ### What Time is It?
 
-It is important to understand that "myTimer" is simply the **<u>name</u>** of the clock or stopwatch, **<u>not the time value itself</u>**.  The Block is purple like other Variables, but reading "myTimer" as a number will not give you the time.
+It is important to understand that "myTimer" is simply the **<u>name</u>** of the timer or stopwatch, **<u>not the time value itself</u>**.  The Block is purple like other Variables, but reading "myTimer" as a number will not give you the time.
 
 Instead you must use a built-in <u>method</u> or command, to <u>get</u> or retrieve the contents of myTimer.  Here is the simplest way.
 
@@ -54,9 +59,9 @@ Instead you must use a built-in <u>method</u> or command, to <u>get</u> or retri
 
 We can read this from right to left.  This Block uses a method or command named "Time"; you can consider its real name to be "Get A Timer's Current Time Value".  Here the method gets the value from myTimer, and passes, or <u>returns</u>, it to the left.  On the left could be a variable to hold that number, or it could be another Block that accepts number input.
 
-The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
+The units will be Seconds or Milliseconds, based on how the timer was created.
 
-Here the variable "currentTime" holds the number of seconds (or milliseconds) that myTimer has been running, since it was last reset to zero.  Finally you have the number you want, but remember that this number is **fixed**, not changing.  It was the time value at the exact moment you checked myTimer.
+Here the variable "currentTime" receives and holds the number of seconds (or milliseconds) that myTimer has been running, since it was last reset to zero.  Finally you have the number you want, but remember that this number is **fixed**, not changing.  It was the time value at the exact moment you checked myTimer.
 
 ### Telemetry
 
@@ -72,7 +77,7 @@ You may find that a constantly changing time value causes programming or calcula
 
 image telemetry-saved
 
-Here the Telemetry Block builds a message showing the variable currentTime, containing a value retrieved from your timer.  Although its value may be updating constantly in a Repeat loop, currentTime is not actually the running clock.  Keep in mind that the variable holds a **fixed, saved value**.
+Here the Telemetry Block builds a message showing the variable currentTime, containing a value retrieved from your timer.  Although its value may be updating constantly in a Repeat loop, currentTime is not actually the running stopwatch.  Again, keep in mind that the variable holds a **fixed, saved value**.
 
 ### Timer Examples
 
@@ -103,11 +108,11 @@ image example-1-looping
 
 ### 2. Measure Duration of Action
 
-Create the 'stopwatch' timer in initialize, then reset (re-start) that timer when a robot action begins. When the robot action is finished, store the timer value in a Variable.
+Create the 'stopwatch' timer in the Initialize section, then reset (re-start) that timer when a robot action begins. When the robot action is finished, store the timer value in a Variable.
 
 image example-2-duration
 
-Here the stored (final) timer value is displayed immediately as Telemetry.  When testing, a long Sleep command will keep your Telemetry on the DS screen, before the Op Mode ends.
+Here the stored (final) timer value is displayed immediately as Telemetry.  For testing only, a long Sleep command will keep your Telemetry on the DS screen, before the Op Mode ends.
 
 The example mentions "Optional loop here".  If the robot action is simple, a Repeat Loop allows you to monitor the stopwatch as the action continues.
 
@@ -118,39 +123,41 @@ Caution: a monitoring loop prevents an Op Mode from performing other actions.  I
 
 ### 3. Safety Timeout
 
-This is the same as 'Loop for Time', except the timer is not the primary basis for looping, it's the last resort.  Reaching the time limit means the loop did not achieve its primary goal; time to give up and move on.  This could be to prevent: motor/servo overheating, mechanism breaking, field damage, or simply wasted time.  All action loops should have a safety timeout.
+This is the same as 'Loop for Time', except the timer is not the **primary basis** for looping, it's the **last resort**.  Reaching the time limit means the loop **did not achieve** its primary goal; time to give up and move on.  This can help prevent: motor/servo burnout, mechanism breaking, field damage, or simply wasted time.  All action loops should have a safety timeout.
 
 image example-3-safety-timeout
 
-What might cause a timeout?  Sensors failed, unexpected field condition, low battery, robot meets robot, etc.  If the Op Mode remains stuck in a Repeat Loop, the timeout can allow the Op Mode to continue.  Inside the loop, you may want to set a Variable indicating the cause of exiting the loop.  This information can be used immediately after the Loop, to carry out the best next action.  The next action might be to back up, try again, move on with other scoring attempts, re-establish the robot's location, or simply take no action until the end of Autonomous or Endgame.
+What might cause a timeout?  Sensors failed, unexpected field condition, low battery, robot meets robot, etc.  If the Op Mode remains stuck in a Repeat Loop, the timeout can allow the Op Mode to continue safely.  Inside the loop, you may want to set a Variable indicating the cause of exiting the loop.  This information can be used immediately after the Loop, to carry out the best next action.  The next action might be to back up, try again, move on with other scoring attempts, re-establish the robot's location, or simply take no action until the end of Autonomous or Endgame.
+
+Test to make sure the safety time limit is not shorter than the intended action, under various conditions.
 
 
 ### 4. Match Timer
 
-Monitor the time since the start of Autonomous or TeleOp, give warnings or take action accordingly.  Also can 'lock out' or prevent certain actions until a specific time in the match, to reduce driver error. Example from Rover Ruckus: don't begin the "hang" before Endgame.  Or, from SKYSTONE: don't release the spring-powered Loading Zone extender before Endgame.
+Your Op Mode can monitor the time since the start of Autonomous or TeleOp, and give warnings or take action accordingly.  It can also can 'lock out' or prevent certain actions until a specific time in TeleOp, to reduce driver error. Example from Rover Ruckus: don't begin the "hang" before Endgame.  Or, from SKYSTONE: don't release the spring-powered Loading Zone extender before Endgame.
 
 image example-4-match
 
-In this example, the timer was **not** instantiated in the Initialize section as recommended.  Doing so allows re-use of the same timer, through simple Resets at each place needed in the Op Mode.
+It's recommended to instantiate a timer in the Initialize section, allowing re-use of that timer with simple Resets at each place needed in the Op Mode.  This example does **not** do that, to illustrate that it's optional.
 
-You might prefer to instantiate a timer just where needed.  It makes sense in this example, since a Match Timer will not be used more than once.  You get a Reset for free, saving one line of code.
+You might prefer to instantiate a timer only where needed.  It makes sense in this example, since a Match Timer will not be used more than once.  You get a Reset for free, saving one line of code.
 
-<i>Programming Tip: Boolean (true/false) Variables can be read directly by IF blocks, as shown in the above example.  The following two Blocks are equivalent.
+<i>Programming Tip: Boolean (true/false) Variables can be read directly by IF blocks, as shown in the above example.  The following two Blocks are equivalent.</i>
 
 image example-4-tip-true
 
-Likewise, these two Blocks are equivalent.
+<i>Likewise, these two Blocks are equivalent.</i>
 
 image example-4-tip-false
 
-Carefully select the names of your Boolean variables, so your Op Modes are simple and easy to read.</i>
+<i>Carefully select the names of your Boolean variables, so your Op Modes are simple and easy to read.</i>
 
-<i>Programming Tip: Similarly, the Logic Compare Block returns a Boolean value.  In the above example, the first IF-DO Blocks could be replaced with:
+<i>Programming Tip: Similarly, the Logic Compare Block returns a Boolean value.  In the above example, the first IF-DO Blocks could be replaced with:</i>
 
 image example-4-tip-assign
 
-Caution: this replacement is not exactly the same.  It can also assign False, where the original IF-DO did not handle the False scenario.  Programmers must consider these differences.</i>
- 
+<i>Caution: this replacement is not exactly the same.  It can also assign False, where the original IF-DO did not handle the False scenario.  Programmers must consider these differences.</i>
+
 ### 5. Device Timer in TeleOp
 
 For TeleOp, an Op Mode typically runs all commands in a single overall Repeat Loop.  How can you run a device for time, within that loop?  Example: when button B pressed, run a CR servo for 2 seconds.
@@ -165,36 +172,48 @@ This example also shows how to capture only the first moment of the button being
 
 ### Other Timer Blocks
 
-For more options, here are the other Blocks from the ElapsedTime menu.
+From the FTC ElapsedTime menu, here are the other Blocks not discussed above.
 
-<elapsed time object> ← new ElapsedTime startTime call System.nanoTime
-<br>Description: Create a new elapsed time object with seconds resolution and initialize it to the current system time or a value that you plug in in its place.
+image <elapsed time object> ← new ElapsedTime startTime call System.nanoTime
 
-<elapsed time object> ← new ElapsedTime resolution
+<br>Description: This Block creates a new timer using Seconds, initialized to the current time of the <u>system clock</u>.  
+This Block is intended to use only the indicated system input, so the timer will later return a correct elapsed time.  The faint/ghosted input works the same as the bright purple input from the Time menu above ElapsedTime.
+
+Take great care if plugging in a raw number value.  This will **not** give a usable elapsed-time result later, since each new run of the Op Mode would start at a different time relative to the constantly running system clock.  But the StartTime method shown below would reflect the raw number input.  For example if the input is zero, the start time would always show as zero, and the elapsed time would return the current system clock time.
+
+image <elapsed time object> ← new ElapsedTime resolution
 <br>Resolution [SECONDS or MILLISECONDS]
-This version of the standard 'create new timer' Block allows you to specify the units of time used by the new timer.  The default is seconds.
 
+This Block also creates a new timer, allowing you to specify Seconds or Milliseconds as the unit provided by the new timer.  Most of the examples above use the basic version with a default resolution of Seconds.  Again, this affects only programming and display; the actual underlying timer accuracy is in Nanoseconds.
+
+image
 <numeric value> ← ElapsedTime.StartTime timer <elapsedTime variable>
-<br>This method provides, or returns, the original starting time value of this timer.  This is **not** a constantly running time value, it's the saved value of the timer's last start (or restart) time.  In other words, it gives the time <u>of</u> the start, not the time <u>since</u> the start. The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
 
-<numeric value> ← ElapsedTime.seconds timer <elapsedTime variable>
-<br>This returns the current time value in Seconds, even if the timer uses Milliseconds.
+This method <u>returns</u> or provides this timer's starting time on the <u>system clock</u>.  This is **not** a constantly running time value, it's the saved time value of the timer's instantiation or last Reset.  In other words, it gives the time <u>of</u> the start, not the time <u>since</u> the start. The units will be Seconds or Milliseconds, whichever is the current setting for this timer.
 
-<numeric value> ← ElapsedTime.Milliseconds timer <elapsedTime variable>
-<br>This returns the current time value in milliseconds, even if the timer uses Seconds.
+image <numeric value> ← ElapsedTime.seconds timer <elapsedTime variable>
 
-<numeric value> ← ElapsedTime.Resolution timer <elapsedTime variable>
-<br>This returns a value indicating whether the timer is set to Seconds or Milliseconds.
+This returns the current time value in Seconds, even if the timer uses Milliseconds.
 
-call ElapsedTime.log timer <elapsedTimeVariable> label <text value>
-<br>This writes a message to the system log file, for later analysis.  The message shows the timer's value, with a custom text label for easier identification in the (very detailed) log file.  Downloading system logs is described here for Robot Controller (RC) phones:
+image <numeric value> ← ElapsedTime.Milliseconds timer <elapsedTime variable>
+
+This returns the current time value in Milliseconds, even if the timer uses Seconds.
+
+image <numeric value> ← ElapsedTime.Resolution timer <elapsedTime variable>
+
+This returns a <u>text</u> field indicating whether the timer was created for Seconds or Milliseconds.
+
+image call ElapsedTime.log timer <elapsedTimeVariable> label <text value>
+
+This Block writes a message to the system log file, for later analysis.  The message shows the timer's current value, with a custom text label for easier identification in the (detailed) log file.  Downloading system logs is described here for Robot Controller (RC) phones:
 https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Smartphone-Robot-Controller#Downloading-the-Log-File
 
 And here for REV Control Hubs:
 https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Control-Hub#Downloading-the-Log-File
 
 <text value> ← call ElapsedTime.toText timer <elapsedTimeVariable>
-<br>Returns a text string, converted from the timer's numeric value.  This allows combining the value with other text.
+
+This Block returns a <u>text string</u>, converted from the timer's numeric value.  This allows combining the value with other text; here is an example.
 
 image example-to-text
 
@@ -202,7 +221,7 @@ Above the ElapsedTime menu is the Time menu, containing only one Block.
 
 image system-nano-time
 
-This returns the system-level time in its native units of Nanoseconds.  The system timer is a high-level clock that runs independently from the Op Mode and the FTC apps.  A millisecond is 1/1000 of a second, a microsecond is 1/1000 of a millisecond, and a nanosecond is 1/1000 of a microsecond.
+This returns the system-level time in its native units of Nanoseconds.  The system timer is a high-level clock that runs independently from the Op Mode and the FTC apps, and cannot be reset in the Op Mode.  A millisecond is 1/1000 of a second, a microsecond is 1/1000 of a millisecond, and a nanosecond is 1/1000 of a microsecond.
 
 ### Timer Options and Potential
 
@@ -214,7 +233,7 @@ image options-Telemetry 3 or 4
 
 When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the <u>logging</u> option above.
 
-Timers also offer many advanced possibilities, including:
+Timers also offer many advanced possibilities in FTC robotics, including:
 
 * stall detection
 * using gamepad buttons as analog inputs
