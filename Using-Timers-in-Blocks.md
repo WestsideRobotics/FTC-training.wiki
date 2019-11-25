@@ -7,7 +7,7 @@ Many new Blocks programmers use the Sleep command (MyOpMode.sleep) as their only
 
 <image>
 
-This is a very basic and common use of timed action in a linear Op Mode used for Autonomous.  It tells the robot to process no new instructions for the specified duration.
+This is a very basic and common use of timed action in a linear Op Mode used for Autonomous.  It tells the robot to process **no new instructions** for the specified duration.
 
 But what if other activities need to happen, while that motor runs?  In Autonomous, for example, you might need to collect sensor data while the robot moves forward for 3 seconds.  In TeleOp, you might need to continue driving with gamepads while a CR servo rotates for 2 seconds.  The Sleep command will not allow this; "no new instructions".
 
@@ -30,7 +30,7 @@ Set myTimer to new Time.ElapsedTime
 
 This is not the usual Blocks "set" command.  Instead of assigning a number to a variable, this Block creates, or <u>instantiates</u>, a new object called myTimer.  myTimer is an instance of the class ElapsedTime, which we see here is actually a subclass of a more general class called Time.
 
-As soon as a new timer is created, it begins running from a starting time of zero.  However you will probably not rely on that zero start value, because you will use the timer later in your Op Mode, when the time value has changed.
+As soon as a new timer is created, even in the Initialize section, it begins running from a starting time of zero.  However you will probably **not** rely on that zero start value, because you will use the timer later in your Op Mode, when the time value has changed.  Pressing the DS phone's Start button at the beginning of Autonomous or TeleOp does <u>not</u> restart your timer.
 
 ### Initialize a Timer
 
@@ -202,19 +202,19 @@ Above the ElapsedTime menu is the Time menu, containing only one Block.
 
 image system-nano-time
 
-This returns the system-level time in its native units of Nanoseconds.  A millisecond is 1/1000 of a second, and a nanosecond is 1/1000 of a millisecond.
+This returns the system-level time in its native units of Nanoseconds.  The system timer is a high-level clock that runs independently from the Op Mode and the FTC apps.  A millisecond is 1/1000 of a second, a microsecond is 1/1000 of a millisecond, and a nanosecond is 1/1000 of a microsecond.
 
 ### Timer Options and Potential
 
 You can create and use **multiple timers**, resetting and reading them at various points in your Op Mode.  They can overlap, and have no effect on each other.  It's best to give them meaningful names, like LifterLoopTimer or TimeSinceStart or GrabberSafetyTimer.
 
-As shown in examples above, use **Telemetry** to monitor the time between actions or inside loops, and give a final time report.  When developing new Autonomous Op Modes, this tool can help you optimize performance and identify wasted time.
+As shown above, use **Telemetry** to monitor the time between actions or inside loops, and give a final time report.  When developing new Autonomous Op Modes, this tool can help you optimize performance and identify wasted time.
+
+image options-Telemetry 3 or 4
 
 When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the <u>logging</u> option above.
 
-image options-telemetry
-
-Timers offer many advanced possibilities, including:
+Timers also offer many advanced possibilities, including:
 
 * stall detection
 * using gamepad buttons as analog inputs
