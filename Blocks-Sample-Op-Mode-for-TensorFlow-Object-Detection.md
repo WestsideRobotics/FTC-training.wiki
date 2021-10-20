@@ -60,11 +60,11 @@ If the list is empty (i.e., if no objects were detected) the op mode sends a tel
 If the list is not empty, then the op mode iterates through the list and calls a function "displayInfo" to display information via telemetry about each detected object.
 
 ### Modifying the Sample Op Mode to display Target Zone
-Let's modify the sample Blocks op mode so it will set a variable to indicate whether a Duck was detected, and show a Telemetry message accordingly.  Using the Blocks editor, under Variables, create a new variable "isDuckDetected", and set it to "false".
+This sample op mode uses TensorFlow blocks for the Freight Frenzy season.  Let's modify the op mode so it will set a variable to indicate whether a Duck was detected, and show a Telemetry message accordingly.  Using the Blocks editor, under Variables, create a new variable "isDuckDetected".  Initialize it to "false", just before the "for each item" block that will examine the list of recognitions.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/050_Blocks_TFOD_webcam_variable.png]]<br/>Reset the variable to false with each loop.<p>
+<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/050_Blocks_TFOD_webcam_variable.png]]<br/>Reset the variable to false with each cycle of the "while" loop.<p>
 
-Also, use the Blocks editor to modify the function "displayInfo" as follows.  If the label reads "Duck" then set the variable isDuckDetected to "true", and send a telemetry message to indicate a Duck has been recognized.  Otherwise, or ELSE, set the variable to "false" and don't display the message.
+Next, use the Blocks editor to modify the function "displayInfo" as follows.  If the label reads "Duck" then set the variable isDuckDetected to "true", and send a telemetry message to indicate a Duck has been recognized.  Otherwise, or ELSE, set the variable to "false" and don't display the message.
 
 <p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/060_Blocks_TFOD_webcam_detected.png]]<br/>Set variable and show message if Duck detected.<p> 
 
@@ -72,13 +72,19 @@ Save the op mode and re-run it.  The op mode should display the new message, if 
 
 <p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/070_TFOD Sample Webcam DS Telemetry.png]]<br/>The modified op mode should show a telemetry message if the Duck is detected.<p>
 
+You can continue modifying this sample op mode, to suit your team's autonomous strategy.  For example, you might want to store (in a Variable) which Barcode position had the Duck.
+
+Also, you must decide how the loop should actually stop repeating, assuming the Duck's position is discovered.  (It now loops until Stop is pressed.)  For example, the loop could stop after the camera has viewed all 3 Barcode positions.  Or, if the camera's view includes more than one Barcode position, perhaps the Duck's bounding box location can provide the info you need.
+
+In any case, when the op mode exits the loop, your new Variable should hold the location of the Duck, which tells you the preferred scoring level on the Alliance Shipping Hub.  You op mode can continue running, using that information.
+
+
 ### Important Note Regarding Image Orientation
 If you are using a webcam with your Robot Controller, then the camera orientation is fixed in landscape mode.  However, if you are using a smartphone camera, the system will interpret images based on the phone's orientation (Portrait or Landscape) at the time that the TensorFlow object detector is created and initialized.  
 
-Note that for the Ultimate Goal presented by QualComm Challenge, the default TensorFlow inference model is optimized for a camera in landscape mode. 
- This means that it is better to orient your camera in landscape mode if you use this default inference model because you will get more reliable detections.
+Note that for Freight Frenzy, the default TensorFlow inference model is optimized for a camera in landscape mode. This means that it is better to orient your camera in landscape mode if you use this default inference model because you will get more reliable detections.
 
-In our example, if you execute the TensorFlowObjectDetectionUltimateGoal.initialize block while the phone is in Portrait mode, then the images will be processed in Portrait mode.
+If you execute the TensorFlowObjectDetection `.initialize` block while the phone is in Portrait mode, then the images will be processed in Portrait mode.
 
 <p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/tfodPortrait.png]]<br/>If you initialize the detector in Portrait mode, then the images are processed in Portrait mode.<p>
 
@@ -86,7 +92,7 @@ The "Left" and "Right" values of an object's bounding box correspond to horizont
 
 <p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/tfodBoundaries.png]]<br/>The "Left" and "Top" boundaries of a detection box when the image is in Portrait mode.<p>
 
-If you want to use your smartphone in Landscape mode, then make sure that your phone is in Landscape mode when the TensorFlow object detector is initialized.  Landscape mode is preferable for this season's game since it offers a wider field of view so that all three minerals can fit in a single image.
+If you want to use your smartphone in Landscape mode, then make sure that your phone is in Landscape mode when the TensorFlow object detector is initialized.  You may find that the Landscape mode is preferable for this season's game since it offers a wider field of view.
 
 <p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/tfodLandscape.png]]<br/>The system can also be run in Landscape mode.<p>
 
@@ -99,7 +105,10 @@ Note that Android devices can be locked into Portrait Mode so that the screen im
 <p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/autorotate.png]]<br/>Auto-rotate must be enabled in order to operate in Landscape mode.<p>
 
 ### Deactivating TensorFlow
-When the example op mode is no longer active (i.e., when the user has pressed the stop button on the Driver Station) the op mode will attempt to deactivate the TensorFlow library before it's done.  It's important to deactivate the library to free up system resources.
+When the example op mode is no longer active (i.e. when the user has pressed the square Stop button on the Driver Station) the op mode will attempt to deactivate the TensorFlow library before it's done.  It's important to deactivate the library to free up system resources.
 
 <p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/blocksTensorFlowDeactivate.png]]<br/>Deactivate TensorFlow.<p>
+
+_<p align="right">updated 10/20/21</p>_
+
 
