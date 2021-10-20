@@ -6,10 +6,12 @@ You can use the sample "ConceptTensorFlowObjectDetection" as a template to creat
 
 Press "OK" to create the new op mode.
 
-<p align="center">[[/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/blocksConceptTensorFlowWebcam.png]]<br/>Create an op mode with ConceptTensorFlowObjectDetection as its template.<p> 
+<p align="center">[[/005_Blocks_TFOD_webcam_open.png]]<br/>Create an op mode with ConceptTensorFlowObjectDetection as its template.<p> 
 
 Your new op mode should appear in the editing pane of the Blocks Development Tool screen.
 
+
+<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/005_Blocks_TFOD_webcam_open.png]]<br/>Your newly created op mode will have the ConceptTensorFlowObjectDetection blocks included.<p> 
 
 
 
