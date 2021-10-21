@@ -237,7 +237,7 @@ Also, if the label reads "Duck" then set the variable isDuckDetected to "true", 
 
 Rebuild the OnBot Java op mode and re-run it.  The op mode should display the new message, if a Duck is detected. Note that if you test this op mode with multiple ring stacks, the order of the detected objects can change with each iteration of your op mode.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/modifiedBlocksExample.png]]<br/>The modified op mode should show a telemetry message if the Duck is detected.<p>
+<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/070_TFOD Sample Webcam DS Telemetry.png]]<br/>The modified op mode should show a telemetry message if the Duck is detected.<p>
 
 You can continue modifying this sample op mode, to suit your team's autonomous strategy.  For example, you might want to store (in a variable) which Barcode position had the Duck.
 
