@@ -279,3 +279,5 @@ When the example op mode is no longer active (i.e., when the user has pressed th
             tfod.shutdown();
         }
 ```
+
+_<p align="right">updated 10/21/21</p>_
