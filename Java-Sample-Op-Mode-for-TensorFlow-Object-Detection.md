@@ -191,7 +191,7 @@ The op mode will then iterate until a Stop command is received.  At the beginnin
 
 If the list is not empty, then the op mode iterates through the list and sends information via telemetry about each detected object.
 
-### Modifying the Sample Op Mode to Indicate Duck Detected
+### Modifying the Sample to Indicate Duck Detected
 Let's modify this sample Freight Frenzy op mode so it will set a variable to indicate whether a Duck was detected, and show a Telemetry message accordingly.  Using the OnBot Java editor, modify the example code so it looks like the following sample.  
 
 Specifically, one new line initializes a Boolean variable "isDuckDetected", just before the "for loop" that will examine the list of recognitions.
