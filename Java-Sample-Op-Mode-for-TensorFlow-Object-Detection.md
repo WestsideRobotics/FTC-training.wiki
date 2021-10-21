@@ -10,7 +10,7 @@ Press "OK" to create the new op mode.
 
 Your new op mode should appear in the editing pane of the OnBot Java screen.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/onbotMyExample.png]]<br/>Your newly created op mode should be available for editing through OnBot Java.<p> 
+<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/205_Java_TFOD_Sample_editor.png]]<br/>Your newly created op mode should be available for editing through OnBot Java.<p> 
 
 ### Initializing the System
 Let's take a look at the initial statements in the op mode.  Before you start, you must first make sure you have a valid Vuforia developer license key to initialize the Vuforia software.  You can obtain a key for free from [https://developer.vuforia.com/license-manager](https://developer.vuforia.com/license-manager).  Once you obtain your key, replace the VUFORIA_KEY static String with the actual license key so the Vuforia software will be able to initialize properly.
@@ -36,7 +36,7 @@ Since TensorFlow will receive image data from Vuforia, the op mode attempts to c
         initTfod();
 ```
 
-You can initialize both the Vuforia and the TensorFlow libraries in the same op mode.  This is useful, for example, if you would like to use the TensorFlow library to determine the ring stack and then use the Vuforia library to help  the robot autonomously navigate on the game field to navigate to the appropriate target zone from its starting position.
+You can initialize both the Vuforia and the TensorFlow libraries in the same op mode.  This is useful, for example, if you would like to use the TensorFlow library to recognize the Duck and then use the Vuforia library to help the robot autonomously navigate on the game field.
 
 In this example op mode, however, the initVuforia() function does not load any trackable image targets.
 
@@ -70,11 +70,13 @@ After the Vuforia localizer is initialized, the op mode calls a method initTfod(
             "tfodMonitorViewId", "id", hardwareMap.appContext.getPackageName());
         TFObjectDetector.Parameters tfodParameters = new TFObjectDetector.Parameters(tfodMonitorViewId);
         tfodParameters.minResultConfidence = 0.8f;
+        tfodParameters.isModelTensorFlow2 = true;
+        tfodParameters.inputSize = 320;
         tfod = ClassFactory.getInstance().createTFObjectDetector(tfodParameters, vuforia);
-        tfod.loadModelFromAsset(TFOD_MODEL_ASSET, LABEL_FIRST_ELEMENT, LABEL_SECOND_ELEMENT);
+        tfod.loadModelFromAsset(TFOD_MODEL_ASSET, LABELS);
     }
 ```
-Note that by default, when you create a new TensorFlow object detector, an object tracker is used, in addition to the TensorFlow interpreter, to keep track of the locations of detected objects. The object tracker interpolates object recognitions so that results are smoother than they would be if the system were to solely rely on the TensorFlow interpreter.
+Note that by default, when you create a new TensorFlow object detector, an _object tracker_ is used, in addition to the TensorFlow interpreter, to keep track of the locations of detected objects. The object tracker _interpolates_ object recognitions so that results are smoother than they would be if the system were to solely rely on the TensorFlow interpreter.
 
 If you want to turn off the object tracker, then you can set the useObjectTracker variable of the tfodParameters object to false before you create the TensorFlow object detector.
 
@@ -92,15 +94,19 @@ Also note that the by default, the minimum detection confidence level is set to 
 After the TensorFlow Object Detector is created it loads the TensorFlow model data
 
 ```
-        tfod.loadModelFromAsset(TFOD_MODEL_ASSET, LABEL_FIRST_ELEMENT, LABEL_SECOND_ELEMENT);
+        tfod.loadModelFromAsset(TFOD_MODEL_ASSET, LABELS);
 ```
 
-The arguments TFOD_MODEL_ASSET, LABEL_FIRST_ELEMENT, LABEL_SECOND_ELEMENT are defined earlier in the op mode and are season specific.
+The arguments TFOD_MODEL_ASSET, LABELS are defined earlier in the op mode and are season specific.
 
 ```
-    private static final String TFOD_MODEL_ASSET = "UltimateGoal.tflite";
-    private static final String LABEL_FIRST_ELEMENT = "Quad";
-    private static final String LABEL_SECOND_ELEMENT = "Single";
+   private static final String TFOD_MODEL_ASSET = "FreightFrenzy_BCDM.tflite";
+    private static final String[] LABELS = {
+      "Ball",
+      "Cube",
+      "Duck",
+      "Marker"
+    };
 ```
 
 If a camera monitor window is enabled for the TensorFlow library, then the confidence level for a detected target will be displayed near the bounding box of the identified object (when the object tracker is enabled).  For example, a value of "0.92" indicates a 92% confidence that the object has been identified correctly.
@@ -137,7 +143,7 @@ In this example, the op mode activates the TensorFlow object detector before wai
 ### Setting the Zoom Factor
 When TensorFlow receives an image from the robot's camera, the library downgrades the resolution of the image (presumably to achieve a higher detection rate).  As a result, if a target is at a distance of around 24" (61cm) or more, the detection accuracy of the system tends to diminish.  This degradation can occur, even if you have a very accurate inference model.  
 
-You can specify a zoom factor in your op mode to offset the effect of this automatic scaling by the TensorFlow library.  If you specify a zoom factor, the image will be cropped by this factor and this artificially magnified image will be passed to the TensorFlow library. The net result is that the robot is able to detect and track an object at a significantly larger distance.  The webcams and built-in Android cameras that are typically used by FTC teans have high enough resolution to allow TensorFlow to "see" an artificially magnified target clearly.
+You can specify a zoom factor in your op mode to offset the effect of this automatic scaling by the TensorFlow library.  If you specify a zoom factor, the image will be cropped by this factor and this artificially magnified image will be passed to the TensorFlow library. The net result is that the robot is able to detect and track an object at a significantly larger distance.  The webcams and built-in Android cameras that are typically used by FTC teams have high enough resolution to allow TensorFlow to "see" an artificially magnified target clearly.
 
 ```
             // The TensorFlow software will scale the input images from the camera to a lower resolution.
@@ -151,7 +157,7 @@ You can specify a zoom factor in your op mode to offset the effect of this autom
 
 If a zoom factor has been set, then the Camera Stream preview on the Driver Station will show the cropped area that makes up the artificially magnified image.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/magnifiedArea.png]]<br/>Camera stream preview indicating magnified area (at a distance of about 4 feet or 1.2 meters).<p>
+<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/035_TFOD Sample Webcam DS Stream.png]]<br/>Camera stream preview indicating magnified area (at a distance of about 4 feet or 1.2 meters).<p>
 
 ### Iterating and Processing List of Recognized Objects
 The op mode will then iterate until a Stop command is received.  At the beginning of each iteration, the op mode will check with the object detector to see how many objects it recognizes in its field of view.  In the screenshot below, the variable "updatedRecognitions" is set to a list of objects that were recognized using the TensorFlow technology.
@@ -174,6 +180,7 @@ The op mode will then iterate until a Stop command is received.  At the beginnin
                                           recognition.getLeft(), recognition.getTop());
                         telemetry.addData(String.format("  right,bottom (%d)", i), "%.03f , %.03f",
                                 recognition.getRight(), recognition.getBottom());
+                        i++;
                       }
                       telemetry.update();
                     }
@@ -185,7 +192,12 @@ The op mode will then iterate until a Stop command is received.  At the beginnin
 If the list is not empty, then the op mode iterates through the list and sends information via telemetry about each detected object.
 
 ### Modifying the Sample Op Mode to display Target Zone
-Let's modify the sample op mode so it will indicate which target zone the robot should drive to.  Using the OnBot Java editor, modify the example code so it looks like the following sample.  Specifically, you want the op mode to check the size of the updatedRecognitions list.  If the size is zero, then no objects were detected and the op mode should send a telemetry message indicating that no objects were detected and the target zone is zone A.
+Let's modify this sample Freight Frenzy op mode so it will set a variable to indicate whether a Duck was detected, and show a Telemetry message accordingly.  Using the OnBot Java editor, modify the example code so it looks like the following sample.  
+
+Specifically, one new line initializes a Boolean variable "isDuckDetected", just before the "for loop" that will examine the list of recognitions.
+
+Also, if the label reads "Duck" then set the variable isDuckDetected to "true", and send a telemetry message to indicate a Duck has been recognized.  Otherwise, or ELSE, set the variable to "false" and don't display the message.
+
 
 ```
         if (opModeIsActive()) {
@@ -196,32 +208,26 @@ Let's modify the sample op mode so it will indicate which target zone the robot 
                     List<Recognition> updatedRecognitions = tfod.getUpdatedRecognitions();
                     if (updatedRecognitions != null) {
                       telemetry.addData("# Object Detected", updatedRecognitions.size());
-                      if (updatedRecognitions.size() == 0 ) {
-                          // empty list.  no objects recognized.
-                          telemetry.addData("TFOD", "No items detected.");
-                          telemetry.addData("Target Zone", "A");
-                      } else {
-                          // list is not empty.
-                          // step through the list of recognitions and display boundary info.
-                          int i = 0;
-                          for (Recognition recognition : updatedRecognitions) {
-                              telemetry.addData(String.format("label (%d)", i), recognition.getLabel());
-                              telemetry.addData(String.format("  left,top (%d)", i), "%.03f , %.03f",
-                                      recognition.getLeft(), recognition.getTop());
-                              telemetry.addData(String.format("  right,bottom (%d)", i), "%.03f , %.03f",
-                                      recognition.getRight(), recognition.getBottom());
 
-                              // check label to see which target zone to go after.
-                              if (recognition.getLabel().equals("Single")) {
-                                  telemetry.addData("Target Zone", "B");
-                              } else if (recognition.getLabel().equals("Quad")) {
-                                  telemetry.addData("Target Zone", "C");
-                              } else {
-                                  telemetry.addData("Target Zone", "UNKNOWN");
-                              }
-                          }
+                      // step through the list of recognitions and display boundary info.
+                      int i = 0;
+                      boolean isDuckDetected = false;     //  ** ADDED **
+                      for (Recognition recognition : updatedRecognitions) {
+                        telemetry.addData(String.format("label (%d)", i), recognition.getLabel());
+                        telemetry.addData(String.format("  left,top (%d)", i), "%.03f , %.03f",
+                                          recognition.getLeft(), recognition.getTop());
+                        telemetry.addData(String.format("  right,bottom (%d)", i), "%.03f , %.03f",
+                                recognition.getRight(), recognition.getBottom());
+                        i++;
+
+                        // check label to see if the camera now sees a Duck         ** ADDED **
+                        if (recognition.getLabel().equals("Duck")) {            //  ** ADDED **
+                             isDuckDetected = true;                             //  ** ADDED **
+                             telemetry.addData("Object Detected", "Duck");      //  ** ADDED **
+                         } else {                                               //  ** ADDED **
+                             isDuckDetected = false;                            //  ** ADDED **
+                         }                                                      //  ** ADDED **
                       }
-
                       telemetry.update();
                     }
                 }
@@ -229,13 +235,16 @@ Let's modify the sample op mode so it will indicate which target zone the robot 
         }
 ```
 
-Also, when an object is detected, the op mode should check the object's label to see which target zone is associated with that object.  If the label reads "Single" then send a telemetry message to indicate target zone B.  If the label reads "Quad" then send a telemetry message to indicate target zone C.  If the label is neither "Single" or "Quad" send a telemetry message indicating that the target zone is unknown.
+Rebuild the OnBot Java op mode and re-run it.  The op mode should display the new message, if a Duck is detected. Note that if you test this op mode with multiple ring stacks, the order of the detected objects can change with each iteration of your op mode.
 
-Note that in this example, since the op mode iterates through the list of recognized objects, the target zone will be displayed for each recognized object in the list.
+<p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/modifiedBlocksExample.png]]<br/>The modified op mode should show a telemetry message if the Duck is detected.<p>
 
-Rebuild the OnBot Java op mode and re-run it.  The op mode should display the target zone for each object in its list of recognized objects.  Note that if you test this op mode with multiple ring stacks, the order of the detected objects can change with each iteration of your op mode.
+You can continue modifying this sample op mode, to suit your team's autonomous strategy.  For example, you might want to store (in a variable) which Barcode position had the Duck.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/modifiedBlocksExample.png]]<br/>The modified op mode should indicate target zone for each recognized object in its list.<p>
+Also, you must decide how the main "while loop" should actually stop repeating, assuming the Duck's position is discovered.  (It now loops until Stop is pressed.)  For example, the loop could stop after the camera has viewed all 3 Barcode positions.  Or, if the camera's view includes more than one Barcode position, perhaps the Duck's bounding box location can provide the info you need.
+
+In any case, when the op mode exits the "while loop", your new variable should hold the location of the Duck, which tells you the preferred scoring level on the Alliance Shipping Hub.  You op mode can continue running, using that information.
+
 
 ### Important Note Regarding Image Orientation
 If you are using a webcam with your Robot Controller, then the camera orientation is fixed in landscape mode.  However, if you are using a smartphone camera, the system will interpret images based on the phone's orientation (Portrait or Landscape) at the time that the TensorFlow object detector is created and initialized.  
