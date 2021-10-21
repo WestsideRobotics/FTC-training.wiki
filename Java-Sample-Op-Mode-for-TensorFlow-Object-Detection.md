@@ -1,8 +1,8 @@
 ### Creating the Op Mode
 You can use the sample "ConceptTensorFlowObjectDetection" as a template to create your own Java op mode that uses the TensorFlow technology to "look for" any game elements, and determine the relative location of any identified elements.  
 
-* If you are using a REV Control Hub with an externally connected webcam as your Robot Controller, select "ConceptTensorFlowObjectDetectionWebcam" as the sample op mode from the dropdown list in the New File dialog box.
-* If you are using an Android smartphone as your Robot Controller, select "ConceptTensorFlowObjectDetection" as the sample op mode from the dropdown list in the New File dialog box.
+* If you are using a **webcam** connected to the Robot Controller device, select "ConceptTensorFlowObjectDetectionWebcam" as the sample op mode from the dropdown list in the New File dialog box.
+* If you are using an Android smartphone's **built-in camera**, select "ConceptTensorFlowObjectDetection" as the sample op mode from the dropdown list in the New File dialog box.
 
 Press "OK" to create the new op mode.
 
@@ -85,7 +85,7 @@ If you want to turn off the object tracker, then you can set the useObjectTracke
         tfodParameters.useObjectTracker = false;
 ```
 
-Also note that the by default, the minimum detection confidence level is set to 80%. This means that the TensorFlow library needs to have a confidence level of 80% or higher in order to consider an object as being detected in its field of view. You can adjust this parameter to a higher value if you would like the system to be more selective in identifying an object.
+Also note that by default, the minimum detection confidence level is set to 80%. This means that the TensorFlow library needs to have a confidence level of 80% or higher in order to consider an object as being detected in its field of view. You can adjust this parameter to a higher value if you would like the system to be more selective in identifying an object.
 
 ```
         tfodParameters.minResultConfidence = 0.8f;
@@ -157,10 +157,10 @@ You can specify a zoom factor in your op mode to offset the effect of this autom
 
 If a zoom factor has been set, then the Camera Stream preview on the Driver Station will show the cropped area that makes up the artificially magnified image.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/235_Java_TFOD_Sample_camera_stream.png]]<br/>Camera stream preview indicating magnified area (at a distance of about 4 feet or 1.2 meters).<p>
+<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/235_Java_TFOD_Sample_camera_stream.png]]<br/>Camera Stream preview indicating magnified area.<p>
 
 ### Iterating and Processing List of Recognized Objects
-The op mode will then iterate until a Stop command is received.  At the beginning of each iteration, the op mode will check with the object detector to see how many objects it recognizes in its field of view.  In the screenshot below, the variable "updatedRecognitions" is set to a list of objects that were recognized using the TensorFlow technology.
+The op mode will then iterate until a Stop command is received.  At the beginning of each iteration, the op mode will check with the object detector to see how many objects it recognizes in its field of view.  In the code section below, the variable "updatedRecognitions" is set to a list of objects that were recognized using the TensorFlow technology.
 
 ```
         if (opModeIsActive()) {
@@ -249,10 +249,9 @@ In any case, when the op mode exits the "while loop", your new variable should h
 ### Important Note Regarding Image Orientation
 If you are using a webcam with your Robot Controller, then the camera orientation is fixed in landscape mode.  However, if you are using a smartphone camera, the system will interpret images based on the phone's orientation (Portrait or Landscape) at the time that the TensorFlow object detector is created and initialized.  
 
-Note that for the Ultimate Goal presented by QualComm Challenge, the default TensorFlow inference model is optimized for a camera in landscape mode. 
- This means that it is better to orient your camera in landscape mode if you use this default inference model because you will get more reliable detections.
+Note that for Freight Frenzy, the default TensorFlow inference model is optimized for a camera in landscape mode. This means that it is better to orient your camera in landscape mode if you use this default inference model because you will get more reliable detections.
 
-In our example, if you execute the TensorFlowObjectDetectionUltimateGoal.initialize block while the phone is in Portrait mode, then the images will be processed in Portrait mode.
+If you execute the TensorFlow initialize command `initTfod()` while the phone is in Portrait mode, then the images will be processed in Portrait mode.
 
 <p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/tfodPortrait.png]]<br/>If you initialize the detector in Portrait mode, then the images are processed in Portrait mode.<p>
 
@@ -260,7 +259,7 @@ The "Left" and "Right" values of an object's bounding box correspond to horizont
 
 <p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/tfodBoundaries.png]]<br/>The "Left" and "Top" boundaries of a detection box when the image is in Portrait mode.<p>
 
-If you want to use your smartphone in Landscape mode, then make sure that your phone is in Landscape mode when the TensorFlow object detector is initialized.  Landscape mode is preferable for this season's game since it offers a wider field of view so that all three minerals can fit in a single image.
+If you want to use your smartphone in Landscape mode, then make sure that your phone is in Landscape mode when the TensorFlow object detector is initialized.  You may find that the Landscape mode is preferable for this season's game since it offers a wider field of view.
 
 <p align="center">[[https://raw.githubusercontent.com/wiki/FIRST-Tech-Challenge/FtcRobotController/images/Blocks-Sample-TensorFlow-Object-Detection-Op-Mode/tfodLandscape.png]]<br/>The system can also be run in Landscape mode.<p>
 
