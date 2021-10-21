@@ -157,7 +157,7 @@ You can specify a zoom factor in your op mode to offset the effect of this autom
 
 If a zoom factor has been set, then the Camera Stream preview on the Driver Station will show the cropped area that makes up the artificially magnified image.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/035_TFOD Sample Webcam DS Stream.png]]<br/>Camera stream preview indicating magnified area (at a distance of about 4 feet or 1.2 meters).<p>
+<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/235_Java_TFOD_Sample_camera_stream.png]]<br/>Camera stream preview indicating magnified area (at a distance of about 4 feet or 1.2 meters).<p>
 
 ### Iterating and Processing List of Recognized Objects
 The op mode will then iterate until a Stop command is received.  At the beginning of each iteration, the op mode will check with the object detector to see how many objects it recognizes in its field of view.  In the screenshot below, the variable "updatedRecognitions" is set to a list of objects that were recognized using the TensorFlow technology.
@@ -237,7 +237,7 @@ Also, if the label reads "Duck" then set the variable isDuckDetected to "true", 
 
 Rebuild the OnBot Java op mode and re-run it.  The op mode should display the new message, if a Duck is detected. Note that if you test this op mode with multiple ring stacks, the order of the detected objects can change with each iteration of your op mode.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/070_TFOD Sample Webcam DS Telemetry.png]]<br/>The modified op mode should show a telemetry message if the Duck is detected.<p>
+<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/270_Java_TFOD_Sample_message.png]]<br/>The modified op mode should show a telemetry message if the Duck is detected.<p>
 
 You can continue modifying this sample op mode, to suit your team's autonomous strategy.  For example, you might want to store (in a variable) which Barcode position had the Duck.
 
