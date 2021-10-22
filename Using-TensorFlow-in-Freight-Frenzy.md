@@ -1,7 +1,7 @@
 ### What is TensorFlow?
 FTC teams can use [TensorFlow Lite](https://www.tensorflow.org/lite/), a lightweight version of Google's [TensorFlow](https://www.tensorflow.org/) machine learning technology that is designed to run on mobile devices such as an Android smartphone.  A _trained TensorFlow model_ was developed to recognize game elements for the 2021-2022 Freight Frenzy challenge.  TensorFlow Object Detection (TFOD) has been integrated into the FTC control system software, to identify and track these game pieces during a match.  
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/010-TFOD-Cube-Duck -crop-2.png]]<br/>This season's TFOD model can recognize Freight elements.<p> 
+<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-training/Images/010-TFOD-Cube-Duck-crop-2.png]]<br/>This season's TFOD model can recognize Freight elements.<p> 
 
 The FTC software (SDK version 7.0) contains TFOD Sample Op Modes that can recognize the Freight elements Duck, Box (or Cube), and Cargo (or Ball).
 
