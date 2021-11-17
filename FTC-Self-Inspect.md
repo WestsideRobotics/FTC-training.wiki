@@ -57,7 +57,7 @@ Likewise, a Control Hub is capable of (briefly) hosting a paired DS phone, while
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## RC Self Inspect 1, appearing on RC phone **OR** on paired DS phone
+## RC Self Inspect 1, appearing on RC phone paired with DS phone
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
@@ -65,7 +65,7 @@ Likewise, a Control Hub is capable of (briefly) hosting a paired DS phone, while
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## RC Self Inspect 3, appearing on RC phone **OR** on paired Driver Hub
+## RC Self Inspect 3, appearing on RC phone paired with Driver Hub
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
