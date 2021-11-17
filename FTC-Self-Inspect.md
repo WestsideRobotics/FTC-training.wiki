@@ -3,18 +3,17 @@
 
 This page describes the Self Inspect screens in the FTC Driver Station (DS) app and the FTC Robot Controller (RC) app.
 
-These screens provide a snapshot of device status, as it relates to FTC rules for the control system.  These rules are described in each season's [Game Manual 1](https://www.firstinspires.org/resource-library/ftc/game-and-season-info), and many are summarized in that manual's Field Inspection Checklist.
+A Self Inspect screen provides a snapshot of device status, as it relates to FTC rules for the control system.  These rules are described in each season's [Game Manual 1](https://www.firstinspires.org/resource-library/ftc/game-and-season-info), and many are summarized in that manual's **Field Inspection Checklist**.
 
-The Self Inspect screen is meant only as a quick, handy reference to help teams confirm that certain control system elements are up-to-date and properly configured.  Self Inspect also helps teams prepare for Field Inspection at an FTC tournament, but is **not** a comprehensive or official standard of compliance with FTC rules.
+The Self Inspect screen is provided only as a quick, handy reference to help teams confirm that certain control system elements are up-to-date and properly configured.  Self Inspect also helps teams prepare for Field Inspection at an FTC tournament, but is **not** a comprehensive or official standard of compliance with FTC rules.
 
-The challenge is to maximize useful information in a small screen.  The Self Inspect layout and graphics evolve with FTC requirements; this page clarifies some potentially confusing items.
+The challenge is to maximize useful information in a small screen.  The Self Inspect layout and graphics evolve with FTC requirements; this page clarifies some of the brief but meaningful captions.
 
 ## Technology
 
-Pairing technology is a key aspect of Self Inspect reporting.  It's helpful to remember that RC phones host via WiFi Direct, while Control Hubs host via standard, or 'infrastructure', WiFi.  
+Pairing technology is a key aspect of Self Inspect reporting.  It's helpful to remember that RC phones host via **WiFi Direct**, while Control Hubs host via **standard, or 'infrastructure', WiFi**.
 
-FTC teams know that RC and DS phones must have Airplane Mode on, and WiFi on, but not connected to any standard/infra WiFi host such as an internet router or hotspot.  It's best if the phones are set to **Forget** any local WiFi networks.
-
+FTC teams know that RC and DS phones must have Airplane Mode **ON**, and WiFi **ON** but not connected to any standard/infra WiFi host such as an internet router or hotspot.  It's best if the phones are set to **Forget** any local WiFi networks.
 
 FTC control devices may use these combinations:
 - DS phone, RC phone
@@ -23,36 +22,61 @@ FTC control devices may use these combinations:
 - Driver Hub, Control Hub
 
 This means that the Self Inspect screens can report as follows:
-- on the RC phone for itself
-- on the DS phone for itself
-- on the Driver Hub for itself
-- on the DS phone for a paired RC phone
-- on the DS phone for a paired Control Hub
-- on the Driver Hub for a paired RC phone
-- on the Driver Hub for a paired Control Hub
+- [DS Self Inspect](#DS-Self-Inspect,-on-DS-phone-paired-to-RC-phone), on DS phone paired to RC phone
+- [DS Self Inspect](#DS-Self-Inspect,-on-DS-phone-paired-to-Control-Hub), on DS phone paired to Control Hub
+- [DS Self Inspect](#DS-Self-Inspect,-on-Driver-Hub-paired-to-RC-phone), on Driver Hub paired to RC phone
+- [DS Self Inspect](#DS-Self-Inspect,-on-Driver-Hub-paired-to-Control-Hub), on Driver Hub paired to Control Hub
+- [RC Self Inspect](#RC-Self-Inspect,-appearing-on-RC-phone-**OR**-on-paired-DS-phone), appearing on RC phone **OR** on paired DS phone
+- [RC Self Inspect](#RC-Self-Inspect,-appearing-on-RC-phone-**OR**-on-paired-Driver-Hub), appearing on RC phone **OR** on paired Driver Hub
+- [RC Self Inspect](#RC-Self-Inspect,-appearing-on-DS-phone-paired-to-Control-Hub), appearing on DS phone paired to Control Hub
+- [RC Self Inspect](#RC-Self-Inspect,-appearing-on-Driver-Hub-paired-to-Control-Hub), appearing on Driver Hub paired to Control Hub
 
-These combinations require slight differences in Self Inspect categories reported, graphics, and pass/fail results.
+These combinations require slight differences in Self Inspect categories reported, graphics, and pass/fail results.  Click the **blue link** to explore the Self Inspect screen for that device and combination.
 
-For example, a Control Hub is capable of hosting a paired DS phone, while connected to standard WiFi.  This is not recommended, and is reported in Self Inspect.
+For example, a Control Hub is capable of hosting a paired DS phone, while the Control Hub is connected to standard WiFi.  This is not recommended, and is reported in Self Inspect.
 
-Likewise a Driver Hub is capable of pairing with an RC phone, while connected to standard WiFi.  This is also not recommended.
+Likewise a Driver Hub is capable of pairing with an RC phone, while the Driver Hub is connected to standard WiFi.  This is also reported.
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
+## DS Self Inspect, on DS phone paired to RC phone 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+## DS Self Inspect, on DS phone paired to Control Hub
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+## DS Self Inspect, on Driver Hub paired to RC phone
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+## DS Self Inspect, on Driver Hub paired to Control Hub
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+## RC Self Inspect, appearing on RC phone **OR** on paired DS phone
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+## RC Self Inspect, appearing on RC phone **OR** on paired Driver Hub
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+## RC Self Inspect, appearing on DS phone paired to Control Hub
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+## RC Self Inspect, appearing on Driver Hub paired to Control Hub
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-Below are 2 sections, one for DS phone (with RC phone and Control Hub), and one for Driver Hub, also with RC and CH.
+## Summary
+
+The Self Inspect screen is a quick, handy reference to help teams confirm that certain control system elements are up-to-date and properly configured.
+
+Self Inspect also helps teams prepare for Field Inspection at an FTC tournament, but is **not** a comprehensive or official standard of compliance with FTC rules.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+
+=============
+
+<i>Questions, comments and corrections to westsiderobotics@verizon.net</i>
+
 
 
 ## Section 1: DS phone
 
-For comparison, here are clean Self Inspect screens from DS and RC phones, running the **released version 6.2**.
-
-![01-05 6 2 DS self inspect - DS+RC](https://user-images.githubusercontent.com/16273187/120371942-6a26a800-c2cb-11eb-8d11-fceb5878fd4d.png)
-
-Here are clean Self Inspect screens from DS and RC phones, **running this PR**.
+Here are clean Self Inspect screens from DS and RC phones.
 
 ![10-31 PR DS+RC self inspect phone - all OK](https://user-images.githubusercontent.com/16273187/120372263-c984b800-c2cb-11eb-80e1-63dad93378cd.png)
 
-The `RC Password` status for RC phone seems unnecessary.  That password (unfortunately) cannot be changed by the user; it will never be "password" as with Control Hubs.  Rule RS07 and the Inspection Checklist clearly apply the password requirement only to Control Hubs.  **Suggest omitting this for RC phones.**
+Here the `RC Password` status for RC phone is not meaningful.  That password cannot be changed by the user; it will never be "password" as with Control Hubs.  Ref. rule RS07 and the Inspection Checklist which apply a password requirement only to Control Hubs.
 
 On the DS phone, the RC Self Inspect screen (not shown) is identical to that on the RC phone, but without the 3-dots menu at top right.   That menu is discussed separately at the end of this report.
 
@@ -102,7 +126,7 @@ However when connecting to a Control Hub, the Driver Hub *does use* Standard WiF
 
 ![55 PR DS self inspect on DH - CH - all OK](https://user-images.githubusercontent.com/16273187/120372768-73fcdb00-c2cc-11eb-9a68-71bc3913a0ef.png)
 
-Note that `Airplane Mode` has been omitted from the DS inspection, only for Driver Hub.  The current version of **Rule RS07** excludes the Control Hub, but **doesn't exclude the Driver Hub** -- which does have an Android setting to turn Airplane Mode on or off.  I suggest **reinstating this** to Self Inspect, **or** arranging a clear exclusion in Rule RS07.
+Note that `Airplane Mode` has been omitted from the DS inspection, only for Driver Hub.  The current version of **Rule RS07** excludes the Control Hub, but **doesn't exclude the Driver Hub** -- which does have an Android setting to turn Airplane Mode on or off.  In the future, this may be reinstated to Self Inspect, **or** FTC may exclude it in Rule RS07.
 
 ===========
 
@@ -138,7 +162,8 @@ It's possible this Disconnect feature was placed here to allow quick robot shutd
 
 Each inspection screen updates automatically, with or without a Restart Robot.  This allows quick verification that issues have been resolved.
 
-**Minor suggestions:**
-- `RC Password` result "Not default" does not apply for RC phones.  Could omit, or list "N/A" with check-mark.
-- Consider reinstating `Airplane Mode` for DS inspect on Driver Hub, or changing Rule RS07.
-- Could omit 3-dots menus (see end of report).
+**Possible future changes**
+- `RC Password` result "Not default" does not apply for RC phones.  Might omit, or list "N/A" with check-mark.
+- Might reinstate `Airplane Mode` for DS inspect on Driver Hub, or change Rule RS07.
+- Might omit 3-dots menus on DS Self Inspect.
+
