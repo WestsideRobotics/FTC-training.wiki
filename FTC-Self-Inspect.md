@@ -22,16 +22,16 @@ FTC control devices may use these combinations:
 - Driver Hub, Control Hub
 
 This means that the Self Inspect screens can report as follows:
-- 1. [DS Self Inspect](#1-ds-self-inspect-on-ds-phone-paired-to-rc-phone), on DS phone paired to RC phone
-- 2. [DS Self Inspect](#2-ds-self-inspect-on-ds-phone-paired-to-control-hub), on DS phone paired to Control Hub
-- 3. [DS Self Inspect](#3-ds-self-inspect-on-driver-hub-paired-to-rc-phone), on Driver Hub paired to RC phone
-- 4. [DS Self Inspect](#4-ds-self-inspect-on-driver-hub-paired-to-control-hub), on Driver Hub paired to Control Hub
-- 5. [RC Self Inspect](#5-rc-self-inspect-appearing-on-rc-phone-paired-with-ds-phone), appearing on RC phone paired with DS phone
-- 6. [RC Self Inspect](#6-rc-self-inspect-appearing-on-ds-phone-paired-to-rc-phone), appearing on DS phone paired to RC phone
-- 7. [RC Self Inspect](#7-rc-self-inspect-appearing-on-rc-phone-paired-with-driver-hub), appearing on RC phone paired with Driver Hub
-- 8. [RC Self Inspect](#8-rc-self-inspect-appearing-on-driver-hub-paired-to-rc-phone), appearing on Driver Hub paired to RC phone
-- 9. [RC Self Inspect](#9-rc-self-inspect-appearing-on-ds-phone-paired-to-control-hub), appearing on DS phone paired to Control Hub
-- 10. [RC Self Inspect](#10-rc-self-inspect-appearing-on-driver-hub-paired-to-control-hub), appearing on Driver Hub paired to Control Hub
+- [DS Self Inspect 1](#1-ds-self-inspect-1-on-ds-phone-paired-to-rc-phone), on DS phone paired to RC phone
+- [DS Self Inspect 2](#2-ds-self-inspect-2-on-ds-phone-paired-to-control-hub), on DS phone paired to Control Hub
+- [DS Self Inspect 3](#3-ds-self-inspect-3-on-driver-hub-paired-to-rc-phone), on Driver Hub paired to RC phone
+- [DS Self Inspect 4](#4-ds-self-inspect-4-on-driver-hub-paired-to-control-hub), on Driver Hub paired to Control Hub
+- [RC Self Inspect 1](#5-rc-self-inspect-1-appearing-on-rc-phone-paired-with-ds-phone), appearing on RC phone paired with DS phone
+- [RC Self Inspect 2](#6-rc-self-inspect-2-appearing-on-ds-phone-paired-to-rc-phone), appearing on DS phone paired to RC phone
+- [RC Self Inspect 3](#7-rc-self-inspect-3-appearing-on-rc-phone-paired-with-driver-hub), appearing on RC phone paired with Driver Hub
+- [RC Self Inspect 4](#8-rc-self-inspect-4-appearing-on-driver-hub-paired-to-rc-phone), appearing on Driver Hub paired to RC phone
+- [RC Self Inspect 5](#9-rc-self-inspect-5-appearing-on-ds-phone-paired-to-control-hub), appearing on DS phone paired to Control Hub
+- [RC Self Inspect 6](#10-rc-self-inspect-6-appearing-on-driver-hub-paired-to-control-hub), appearing on Driver Hub paired to Control Hub
 
 These combinations can display slightly different Self Inspect categories, status phrases, and pass/fail results.  Click the **blue link** to explore the Self Inspect screen for that device and combination.
 
@@ -41,43 +41,43 @@ Likewise, a Control Hub is capable of (briefly) hosting a paired DS phone, while
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 1. DS Self Inspect, on DS phone paired to RC phone 
+## DS Self Inspect 1, on DS phone paired to RC phone 
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 2. DS Self Inspect, on DS phone paired to Control Hub
+## DS Self Inspect 2, on DS phone paired to Control Hub
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 3. DS Self Inspect, on Driver Hub paired to RC phone
+## DS Self Inspect 3, on Driver Hub paired to RC phone
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 4. DS Self Inspect, on Driver Hub paired to Control Hub
+## DS Self Inspect 4, on Driver Hub paired to Control Hub
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 5. RC Self Inspect, appearing on RC phone **OR** on paired DS phone
+## RC Self Inspect 1, appearing on RC phone **OR** on paired DS phone
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 6. RC Self Inspect, appearing on DS phone paired to RC phone
+## RC Self Inspect 2, appearing on DS phone paired to RC phone
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 7. RC Self Inspect, appearing on RC phone **OR** on paired Driver Hub
+## RC Self Inspect 3, appearing on RC phone **OR** on paired Driver Hub
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 8. RC Self Inspect, appearing on Driver Hub paired to RC phone
+## RC Self Inspect 4, appearing on Driver Hub paired to RC phone
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 9. RC Self Inspect, appearing on DS phone paired to Control Hub
+## RC Self Inspect 5, appearing on DS phone paired to Control Hub
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
-## 10. RC Self Inspect, appearing on Driver Hub paired to Control Hub
+## RC Self Inspect 6, appearing on Driver Hub paired to Control Hub
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
