@@ -22,16 +22,14 @@ FTC control devices may use these combinations:
 - Driver Hub, Control Hub
 
 This means that the Self Inspect screens can report as follows:
-- [DS Self Inspect](#DS-Self-Inspect,-on-DS-phone-paired-to-RC-phone), on DS phone paired to RC phone
-https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#ds-self-inspect-on-ds-phone-paired-to-rc-phone
-
-- [DS Self Inspect](#DS-Self-Inspect,-on-DS-phone-paired-to-Control-Hub), on DS phone paired to Control Hub
-- [DS Self Inspect](#DS-Self-Inspect,-on-Driver-Hub-paired-to-RC-phone), on Driver Hub paired to RC phone
-- [DS Self Inspect](#DS-Self-Inspect,-on-Driver-Hub-paired-to-Control-Hub), on Driver Hub paired to Control Hub
-- [RC Self Inspect](#RC-Self-Inspect,-appearing-on-RC-phone-**OR**-on-paired-DS-phone), appearing on RC phone **OR** on paired DS phone
-- [RC Self Inspect](#RC-Self-Inspect,-appearing-on-RC-phone-**OR**-on-paired-Driver-Hub), appearing on RC phone **OR** on paired Driver Hub
-- [RC Self Inspect](#RC-Self-Inspect,-appearing-on-DS-phone-paired-to-Control-Hub), appearing on DS phone paired to Control Hub
-- [RC Self Inspect](#RC-Self-Inspect,-appearing-on-Driver-Hub-paired-to-Control-Hub), appearing on Driver Hub paired to Control Hub
+- [DS Self Inspect](#ds-self-inspect-on-ds-phone-paired-to-rc-phone), on DS phone paired to RC phone
+- [DS Self Inspect](#ds-self-inspect-on-ds-phone-paired-to-control-hub), on DS phone paired to Control Hub
+- [DS Self Inspect](#ds-self-inspect-on-driver-hub-paired-to-rc-phone), on Driver Hub paired to RC phone
+- [DS Self Inspect](#ds-self-inspect-on-driver-hub-paired-to-control-hub), on Driver Hub paired to Control Hub
+- [RC Self Inspect](#rc-self-inspect-appearing-on-rc-phone-or-on-paired-ds-phone), appearing on RC phone **OR** on paired DS phone
+- [RC Self Inspect](#rc-self-inspect-appearing-on-rc-phone-or-on-paired-driver-hub), appearing on RC phone **OR** on paired Driver Hub
+- [RC Self Inspect](#rc-self-inspect-appearing-on-ds-phone-paired-to-control-hub), appearing on DS phone paired to Control Hub
+- [RC Self Inspect](#rc-self-inspect-appearing-on-driver-hub-paired-to-control-hub), appearing on Driver Hub paired to Control Hub
 
 These combinations require slight differences in Self Inspect categories reported, graphics, and pass/fail results.  Click the **blue link** to explore the Self Inspect screen for that device and combination.
 
