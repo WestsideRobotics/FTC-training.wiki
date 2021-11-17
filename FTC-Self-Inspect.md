@@ -23,6 +23,8 @@ FTC control devices may use these combinations:
 
 This means that the Self Inspect screens can report as follows:
 - [DS Self Inspect](#DS-Self-Inspect,-on-DS-phone-paired-to-RC-phone), on DS phone paired to RC phone
+https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#ds-self-inspect-on-ds-phone-paired-to-rc-phone
+
 - [DS Self Inspect](#DS-Self-Inspect,-on-DS-phone-paired-to-Control-Hub), on DS phone paired to Control Hub
 - [DS Self Inspect](#DS-Self-Inspect,-on-Driver-Hub-paired-to-RC-phone), on Driver Hub paired to RC phone
 - [DS Self Inspect](#DS-Self-Inspect,-on-Driver-Hub-paired-to-Control-Hub), on Driver Hub paired to Control Hub
@@ -40,20 +42,35 @@ Likewise a Driver Hub is capable of pairing with an RC phone, while the Driver H
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
 ## DS Self Inspect, on DS phone paired to RC phone 
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+
 ## DS Self Inspect, on DS phone paired to Control Hub
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+
 ## DS Self Inspect, on Driver Hub paired to RC phone
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+
 ## DS Self Inspect, on Driver Hub paired to Control Hub
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+
 ## RC Self Inspect, appearing on RC phone **OR** on paired DS phone
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+
 ## RC Self Inspect, appearing on RC phone **OR** on paired Driver Hub
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+
 ## RC Self Inspect, appearing on DS phone paired to Control Hub
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
+
 ## RC Self Inspect, appearing on Driver Hub paired to Control Hub
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
 ## Summary
