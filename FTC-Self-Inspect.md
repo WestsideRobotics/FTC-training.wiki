@@ -11,9 +11,9 @@ The challenge is to maximize useful information in a small screen.  The Self Ins
 
 ## Technology
 
-Pairing technology is a key aspect of Self Inspect reporting.  It's helpful to remember that RC phones host via **Wi-Fi Direct**, while Control Hubs host via **standard, or 'infrastructure', Wi-Fi**.
+Pairing technology is a key aspect of Self Inspect reporting.  Remember that RC phones host via **Wi-Fi Direct**, while Control Hubs host via **standard, or 'infrastructure', Wi-Fi**.
 
-FTC teams know that RC and DS phones must have Airplane Mode **ON**, and Wi-Fi **ON** but not connected to any standard/infra Wi-Fi host such as an internet router or hotspot.  It's best if the phones are set to **Forget** any local Wi-Fi networks.
+RC and DS phones must have Airplane Mode **ON**, and Wi-Fi **ON** but not connected to any standard/infra Wi-Fi host such as an internet router or hotspot.  Devices should be set to **Forget** any local Wi-Fi networks.
 
 FTC control devices may use these combinations:
 - DS phone, RC phone
@@ -50,6 +50,13 @@ Likewise, a Control Hub is capable of (briefly) hosting a paired DS phone, while
 <p align="center">[[/Images/FTC-Self-Inspect/nDS-1.png]]
 <br><i><b>DS Self Inspect 1, on DS phone paired to RC phone</b></i><p>
 
+- Item 1 is a menu with one choice: Disconnect from Wi-Fi Direct.  It does work, but disconnecting in this way can be troublesome to reconnect.
+- Item 8 `Location services` appears only on devices running Android 8 or higher.  This is an SDK/Android technology requirement, not an FTC rule.
+- Items 9 and 10 must be Yes and No.  `Wi-Fi Enabled` means the device's Wi-Fi radio is turned on, to use Wi-Fi Direct.  But it must **not** be connected to a standard/infrastructure Wi-Fi source, including an internet router or a Control Hub.
+- Item 11 indicates whether the **device name** meets FTC requirements.  It does not check whether the paired device has a matching RC name.
+- Item 12 verifies that a DS device does **not** have an RC app installed.
+- Item 13 ensures the DS app meets the minimum version **for the current FTC season**, based on the device's system date.
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
 ## DS Self Inspect 2, on DS phone paired to Control Hub
@@ -57,6 +64,9 @@ Likewise, a Control Hub is capable of (briefly) hosting a paired DS phone, while
 <p align="center">[[/Images/FTC-Self-Inspect/nDS-2.png]]
 <br><i><b>DS Self Inspect 2, on DS phone paired to Control Hub</b></i><p>
 
+The same points apply as for DS Self Inspect 1 (immediately above), except these:
+- Item 9 and 10 must now be Yes and Yes.  The DS phone's Wi-Fi radio is on, and connected via standard/infra Wi-Fi.  It does not indicate **what** the DS phone is connected to; that is covered by Item 11.
+- Item 11 shows the standard Wi-Fi **network name**, or Access Point (AP), that the DS phone is connected to.  The check-mark indicates the AP is an FTC legal device (Control Hub) and correctly named.  This does **not** check that the DS and RC names match.  In fact, this phone is 2368-A-DS and this Control Hub is 9999-A-RC, an **illegal combination** to be flagged by the FTC team or the Field Inspector.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-training/wiki/FTC-Self-Inspect#Introduction]]</i><p>
 
