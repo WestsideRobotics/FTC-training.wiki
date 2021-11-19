@@ -60,7 +60,7 @@ These combinations can display **slightly different** Self Inspect categories, s
 
 ## DS Self Inspect 2, on DS phone paired to Control Hub
 
-<p align="center">[[/Images/FTC-Self-Inspect/nDS-2.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tDS-2.png]]
 <br><i><b>DS Self Inspect 2, on DS phone paired to Control Hub</b></i><p>
 
 The same points apply as for DS Self Inspect 1 (immediately above), except:
@@ -71,7 +71,7 @@ The same points apply as for DS Self Inspect 1 (immediately above), except:
 
 ## DS Self Inspect 3, on Driver Hub paired to RC phone
 
-<p align="center">[[/Images/FTC-Self-Inspect/nDS-3a.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tDS-3a.png]]
 <br><i><b>DS Self Inspect 3, on Driver Hub paired to RC phone</b></i><p>
 
 - Item 4 appears only on the Driver Hub.  The check-mark indicates the Operating System is up-to-date with the current version of the DS app.
@@ -83,7 +83,7 @@ The same points apply as for DS Self Inspect 1 (immediately above), except:
 - Item 13 ensures the DS app meets the minimum version **for the current FTC season**, based on the device's system date.  This particular version 7.0.1 does not exactly match the RC phone's 7.0; Self Inspect will soon allow this 'point mismatch'.
 
 
-<p align="center">[[/Images/FTC-Self-Inspect/nDS-3b.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tDS-3b.png]]
 <br><i><b>DS Self Inspect 3, on Driver Hub paired to RC phone</b></i><p>
 
 This Self Inspect screen appeared while the Driver Hub was paired to an RC phone, then was *also* connected to to a Control Hub via standard Wi-Fi.  The DS home screen temporarily showed "Connected" (to RC phone) and "No Heartbeat", then recovered its pairing to the RC phone.
@@ -93,13 +93,13 @@ This Self Inspect screen appeared while the Driver Hub was paired to an RC phone
 
 ## DS Self Inspect 4, on Driver Hub paired to Control Hub
 
-<p align="center">[[/Images/FTC-Self-Inspect/nDS-4b.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tDS-4b.png]]
 <br><i><b>DS Self Inspect 4, on Driver Hub paired to Control Hub</b></i><p>
 
 - Item 1 still offers one choice, "Disconnect from Wi-Fi Direct".  But now, touching that selection gives this message "There was an error disconnecting from Wi-Fi Direct".  That's because the Driver Hub is paired to a Control Hub, thus **not** via Wi-Fi Direct.
 - Item 11 shows the standard Wi-Fi **network name**, or Access Point (AP), that the Driver Hub is connected to.  The check-mark indicates the AP is an FTC legal device (Control Hub) and has a correctly formatted name.  This does **not** check that the DS and RC names match (team number).  In fact, this Driver Hub is 1234-A-DS and this Control Hub is 9999-A-RC, an **illegal combination** to be flagged by the FTC team or the Field Inspector.
 
-<p align="center">[[/Images/FTC-Self-Inspect/nDS-4a.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tDS-4a.png]]
 <br><i><b>DS Self Inspect 4, on Driver Hub paired to Control Hub</b></i><p>
 
 This Self Inspect screen appeared after the Driver Hub was paired to a Control Hub, then was connected to a Wi-Fi internet router.
@@ -111,7 +111,7 @@ This Self Inspect screen appeared after the Driver Hub was paired to a Control H
 
 Now we change to **Robot Controller** Self Inspect screens.  Again, RC screens can be viewed from the DS device **or** from an RC phone, with slight differences.
 
-<p align="center">[[/Images/FTC-Self-Inspect/nRC-1.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tRC-1.png]]
 <br><i><b>RC Self Inspect 1, appearing on RC phone paired with DS phone</b></i><p>
 
 - Item 5 lists the Expansion Hub addresses and firmware levels.  This example shows one Expansion Hub, but two can be listed here.  A check-mark indicates all firmware is up-to-date based on the current version of the RC app.  This item shows "N/A" if no Hubs are connected.
@@ -123,7 +123,7 @@ Now we change to **Robot Controller** Self Inspect screens.  Again, RC screens c
 
 ## RC Self Inspect 2, appearing on DS phone paired to RC phone
 
-<p align="center">[[/Images/FTC-Self-Inspect/nRC-2.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tRC-2.png]]
 <br><i><b>RC Self Inspect 2, appearing on DS phone paired to RC phone</b></i><p>
 
 This RC Self Inspect screen displayed on the paired DS phone is the "same" as the previous one on the RC phone, with two differences:
@@ -134,13 +134,13 @@ This RC Self Inspect screen displayed on the paired DS phone is the "same" as th
 
 ## RC Self Inspect 3, appearing on RC phone paired with Driver Hub
 
-<p align="center">[[/Images/FTC-Self-Inspect/nRC-3a.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tRC-3a.png]]
 <br><i><b>RC Self Inspect 3, appearing on RC phone paired with Driver Hub</b></i><p>
 
 The above screen is the same as RC Self Inspect 1, where the DS device is a DS phone.  See the notes there.<p>
 <br>
 
-<p align="center">[[/Images/FTC-Self-Inspect/nRC-3b.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tRC-3b.png]]
 <br><i><b>RC Self Inspect 3, appearing on RC phone paired with Driver Hub</b></i><p>
 
 This is also the same screen, except the RC phone was connected to an internet router, while paired with a Driver Hub.  The standard Wi-Fi connection caused the RC phone to temporarily lose that pairing, which was able to be restored.
@@ -150,7 +150,7 @@ This is also the same screen, except the RC phone was connected to an internet r
 
 ## RC Self Inspect 4, appearing on Driver Hub paired to RC phone
 
-<p align="center">[[/Images/FTC-Self-Inspect/nRC-4.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tRC-4.png]]
 <br><i><b>RC Self Inspect 4, appearing on Driver Hub paired to RC phone</b></i><p>
 
 This display on a paired Driver Hub is the "same" RC Self Inspect screen as the one immediately above, but there are two differences:
@@ -163,7 +163,7 @@ This display on a paired Driver Hub is the "same" RC Self Inspect screen as the 
 
 Looking now at the **Control Hub**, the Self Inspect screen has a few differences.  In this example, the robot is configured with **two** Hubs.
 
-<p align="center">[[/Images/FTC-Self-Inspect/nRC-5b.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tRC-5b.png]]
 <br><i><b>RC Self Inspect 5, appearing on DS phone paired to Control Hub</b></i><p>
 
 - Again the 3-dots menu is missing from the header.  This menu offered a single choice, to disconnect the Wi-Fi Direct.  But the Control Hub hosts with standard Wi-Fi, not with Wi-Fi Direct.  In any case, the connection cannot be managed as an RC action, from a DS phone using that same connection.
@@ -185,13 +185,13 @@ Looking now at the **Control Hub**, the Self Inspect screen has a few difference
 
 For a Control Hub, the Self Inspect categories displayed on Driver Hub are the same as on DS phone, immediately above.
 
-<p align="center">[[/Images/FTC-Self-Inspect/nRC-6b.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tRC-6b.png]]
 <br><i><b>RC Self Inspect 6, appearing on Driver Hub paired to Control Hub</b></i><p>
 
 The only reporting difference here is the 'mismatch' between the Driver Hub's DS app version of 7.0.1 and the Control Hub's 7.0.  This is likely to happen since Driver Hubs are typically auto-updated, in this case to a DS version intended only for old Android 6 phones.  Soon a correction will accept such 'point version' mismatches.<p>
 <br>
 
-<p align="center">[[/Images/FTC-Self-Inspect/nRC-6a.png]]
+<p align="center">[[/Images/FTC-Self-Inspect/tRC-6a.png]]
 <br><i><b>RC Self Inspect 6, appearing on Driver Hub paired to Control Hub</b></i><p>
 
 Lastly... with no connection, a DS device cannot display any information about the RC device status.
