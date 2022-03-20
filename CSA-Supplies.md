@@ -1,4 +1,3 @@
-# CSA Supplies
 <i>version v01 dated 3/19/22</i>
 
 These items have accumulated over the years, in my toolbag for serving as Control System Advisor (CSA) at FTC tournaments.  A goal is to help teams address critical technical issues before reaching the competition field.
