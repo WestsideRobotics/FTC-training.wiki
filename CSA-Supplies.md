@@ -79,6 +79,7 @@ extra shop glasses
 <br>shop rag
 <br>isopropyl alcohol wipes
 <br>3M blue painters tape & black Sharpie
+<br>USB thumb drive with adapters to USB-C and USB micro, with APKs and Hub firmware
 
 box of hardware, assorted: #6-32, M3 (need M4)
 
