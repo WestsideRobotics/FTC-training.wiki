@@ -55,6 +55,7 @@ Battery Beak with FTC connectors
 <br>electrical tape
 <br>OTG cables: USB-A M to micro M, USB-A M to micro F, USB-A M to mini M, micro M to mini M
 <br>USB splitter/hub: micro M to dual USB-A F
+<br>5V power bank with USB-A M to USB-C M cable (for Driver Hub boot-up)
 
 ## Servo bag
 servo extension clips
