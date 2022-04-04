@@ -19,6 +19,12 @@ handled hex driver: 1.5 mm
 <br>combination wrench, short: 5.5 mm
 <br>combination wrench, ratchet box end: 5.5 mm
 
+## goBILDA tools
+handled hex drivers: 3 mm, 2.5 mm
+<br>Allen keys: 3 mm, 2.5 mm
+<br>nut driver: 7 mm
+<br>combination wrench, ratchet box end: 7 mm
+
 ## General tools
 Phillips screwdrivers: #0, #1, #2
 <br>flat tip screwdriver
@@ -73,9 +79,7 @@ extra shop glasses
 <br>isopropyl alcohol wipes
 <br>3M blue painters tape & black Sharpie
 
-box of hardware, assorted: #6-32, M3
-
-Not listed yet: M4 hardware and tools (for goBILDA). SHCS recess 3 mm, nut hex 7 mm
+box of hardware, assorted: #6-32, M3 (need M4)
 
 ************
 
