@@ -7,7 +7,7 @@ In this example, we want to know if a list contains the word "Blue".  A brief ex
 
 In FTC Blocks, a `List` is created like a regular Variable.  It becomes a `List` when assigned the output of a Block called "create list with...".
 
-In Blocks (and Java, and other languages), a "FOR Loop" examines or processes each item in a `List`, one at a time, in order.  Above, this is the green structure starting with "for each item `i` in list...".
+In Blocks (and Java, and other languages), a "FOR Loop" can examine or process each item in a `List`, one at a time, in order.  Above, this is the green structure starting with "for each item `i` in list...".
 
 The current item being processed has a default variable name "i" (can be changed, e.g. "thisItem").  Your OpMode can use or determine the value of "i", and take action accordingly.
 
